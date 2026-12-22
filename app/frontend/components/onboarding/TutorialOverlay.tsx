@@ -18,8 +18,8 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     stepNumber: 1,
     dialogue: (
       <>
-        Welcome! Let's lay out the blueprint for your first project. Click on
-        the <strong>Projects</strong> tab!
+        Welcome! Let's lay out the blueprint for your first project. Click on the{" "}
+        <strong>Projects</strong> tab!
       </>
     ),
     arrow: {
@@ -33,8 +33,8 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     stepNumber: 2,
     dialogue: (
       <>
-        Nice! Now, click on <strong>Create new project</strong> to outline what
-        you'll be working on for Hack Club: The Game!
+        Nice! Now, click on <strong>Create new project</strong> to outline what you'll be working on
+        for Hack Club: The Game!
       </>
     ),
     arrow: {
@@ -48,8 +48,8 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     stepNumber: 3,
     dialogue: (
       <>
-        Come up with a tech project! No need for a full plan - this is just the
-        first milestone of many to come.
+        Come up with a tech project! No need for a full plan - this is just the first milestone of
+        many to come.
       </>
     ),
     arrow: null,
@@ -60,8 +60,8 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     stepNumber: null,
     dialogue: (
       <>
-        Yay! Now you can track time on your project with Hackatime. Have fun,
-        and come back when your project is ready!
+        Yay! Now you can track time on your project with Hackatime. Have fun, and come back when
+        your project is ready!
       </>
     ),
     arrow: null,
@@ -69,11 +69,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
   },
 ];
 
-function inferStep(
-  url: string,
-  hasHackatime: boolean,
-  projectCount: number,
-): TutorialStep | null {
+function inferStep(url: string, hasHackatime: boolean, projectCount: number): TutorialStep | null {
   if (!hasHackatime) return null;
 
   if (projectCount === 0) {
@@ -85,13 +81,7 @@ function inferStep(
   return TUTORIAL_STEPS[3];
 }
 
-function ArrowPointer({
-  targetSelector,
-  angle,
-}: {
-  targetSelector: string;
-  angle: number;
-}) {
+function ArrowPointer({ targetSelector, angle }: { targetSelector: string; angle: number }) {
   const [position, setPosition] = useState<{
     x: number;
     y: number;
@@ -107,16 +97,14 @@ function ArrowPointer({
     const parentRect = arrowRef.current.offsetParent?.getBoundingClientRect();
     if (!parentRect) return;
 
-    const targetCenterX =
-      targetRect.left + targetRect.width / 2 - parentRect.left;
-    const targetCenterY =
-      targetRect.top + targetRect.height / 2 - parentRect.top;
+    const targetCenterX = targetRect.left + targetRect.width / 2 - parentRect.left;
+    const targetCenterY = targetRect.top + targetRect.height / 2 - parentRect.top;
 
     setPosition({
       x: targetCenterX + targetRect.width / 4,
       y: targetCenterY - targetRect.height / 2 + 4,
     });
-  }, [targetSelector, arrowRef.current]);
+  }, [targetSelector]);
 
   useEffect(() => {
     updatePosition();
@@ -156,10 +144,7 @@ export default function TutorialOverlay() {
   const projectCount = props.user?.project_count ?? 0;
 
   const step = useMemo(
-    () =>
-      onboardingCompleted || dismissed
-        ? null
-        : inferStep(url, hasHackatime, projectCount),
+    () => (onboardingCompleted || dismissed ? null : inferStep(url, hasHackatime, projectCount)),
     [url, hasHackatime, projectCount, onboardingCompleted, dismissed],
   );
 
@@ -169,22 +154,13 @@ export default function TutorialOverlay() {
     setDismissed(true);
 
     if (step.modality === "CLOSABLE") {
-      router.post(
-        "/onboarding/complete",
-        {},
-        { preserveState: true, preserveScroll: true },
-      );
+      router.post("/onboarding/complete", {}, { preserveState: true, preserveScroll: true });
     }
   };
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999]">
-      {step.arrow && (
-        <ArrowPointer
-          targetSelector={step.arrow.pointAt}
-          angle={step.arrow.angle}
-        />
-      )}
+      {step.arrow && <ArrowPointer targetSelector={step.arrow.pointAt} angle={step.arrow.angle} />}
 
       <div
         className={clsx(
@@ -208,9 +184,7 @@ export default function TutorialOverlay() {
                   </span>
                 </div>
               )}
-              <p className="text-[26px] leading-snug text-black">
-                {step.dialogue}
-              </p>
+              <p className="text-[26px] leading-snug text-black">{step.dialogue}</p>
             </div>
 
             {step.modality != "ALWAYS" && (

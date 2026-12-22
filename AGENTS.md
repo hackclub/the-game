@@ -6,7 +6,7 @@ Keep your changes as low impact as possible. You do not need to give me a summar
 
 Read all context and instructions carefully before making changes. Code may be manually modified between messages. Do not suggest code that has been deleted or is no longer relevant.
 
-This project uses ruby 3.4.7, rails 8.1.1 with Inertia.js to use React as the view layer. Make sure to only suggest changes that are applicable to those versions. Prefer to use the cli to generate boilerplate rather than generate it manually. You can always modify boilerplate generated from the cli.
+This project uses ruby 4.0, rails 8.1 with Inertia.js to use React as the view layer. Make sure to only suggest changes that are applicable to those versions. Prefer to use the cli to generate boilerplate rather than generate it manually. You can always modify boilerplate generated from the cli.
 
 When adding changes, use best rails & inertia.js (react with rails) practices and patterns. Use react components and helpers to keep code DRY. Use concerns to share code between models and controllers. Use React best practices. Keep performance in mind and minimize database queries (e.g. use includes, avoid n+1 queries). Use background jobs for long running tasks. Use caching where appropriate.
 

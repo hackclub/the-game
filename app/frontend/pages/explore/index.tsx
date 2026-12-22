@@ -85,10 +85,7 @@ function SubwayPagination({
             {pageNumbers.map((item, index) => {
               if (item === "ellipsis") {
                 return (
-                  <div
-                    key={`ellipsis-${index}`}
-                    className="flex items-center justify-center px-1"
-                  >
+                  <div key={`ellipsis-${index}`} className="flex items-center justify-center px-1">
                     <span className="relative z-10 px-1 text-sm font-bold tracking-wider text-[#0f0f0f]">
                       ...
                     </span>
@@ -114,9 +111,7 @@ function SubwayPagination({
                   >
                     <span
                       className={`absolute inset-0 flex items-center justify-center font-bold ${
-                        isActive
-                          ? "text-sm text-[#0f0f0f]"
-                          : "text-[11px] text-[#0f0f0f]"
+                        isActive ? "text-sm text-[#0f0f0f]" : "text-[11px] text-[#0f0f0f]"
                       }`}
                     >
                       {item}

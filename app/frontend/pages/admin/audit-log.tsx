@@ -114,33 +114,20 @@ function formatValue(val: unknown): string {
   return String(val);
 }
 
-function ChangeDiff({
-  changes,
-}: {
-  changes: Record<string, [unknown, unknown]>;
-}) {
+function ChangeDiff({ changes }: { changes: Record<string, [unknown, unknown]> }) {
   // Skip internal timestamps and papertrail noise
   const SKIP = new Set(["updated_at", "created_at"]);
   const entries = Object.entries(changes).filter(([k]) => !SKIP.has(k));
 
   if (entries.length === 0) {
-    return (
-      <p className="text-xs text-gray-500 italic">
-        No significant changes recorded.
-      </p>
-    );
+    return <p className="text-xs text-gray-500 italic">No significant changes recorded.</p>;
   }
 
   return (
     <div className="mt-2 space-y-2 font-mono text-xs">
       {entries.map(([field, [oldVal, newVal]]) => (
-        <div
-          key={field}
-          className="overflow-hidden rounded border border-gray-200 bg-white"
-        >
-          <div className="bg-gray-50 px-3 py-1 font-semibold text-gray-600">
-            {field}
-          </div>
+        <div key={field} className="overflow-hidden rounded border border-gray-200 bg-white">
+          <div className="bg-gray-50 px-3 py-1 font-semibold text-gray-600">{field}</div>
           <div className="grid grid-cols-2 divide-x divide-gray-200">
             <div className="bg-red-50 px-3 py-2">
               <span className="mb-1 block text-[10px] tracking-wide text-red-400 uppercase">
@@ -195,10 +182,7 @@ function UserAutocomplete({
 
   useEffect(() => {
     function onClickOutside(e: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     }
@@ -218,12 +202,9 @@ function UserAutocomplete({
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(async () => {
       try {
-        const res = await fetch(
-          `/admin/users/search?q=${encodeURIComponent(q)}`,
-          {
-            headers: { Accept: "application/json" },
-          },
-        );
+        const res = await fetch(`/admin/users/search?q=${encodeURIComponent(q)}`, {
+          headers: { Accept: "application/json" },
+        });
         const data: UserSuggestion[] = await res.json();
         setSuggestions(data);
         setOpen(data.length > 0);
@@ -245,11 +226,7 @@ function UserAutocomplete({
       <label className="text-xs font-semibold text-gray-500">Actor</label>
       <div className="flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm focus-within:ring-2 focus-within:ring-yellow-400">
         {value && selectedUser?.avatar && (
-          <img
-            src={selectedUser.avatar}
-            alt=""
-            className="h-5 w-5 shrink-0 rounded-full"
-          />
+          <img src={selectedUser.avatar} alt="" className="h-5 w-5 shrink-0 rounded-full" />
         )}
         <input
           type="text"
@@ -288,11 +265,7 @@ function UserAutocomplete({
               >
                 <div className="h-6 w-6 shrink-0 overflow-hidden rounded-full bg-gray-200">
                   {u.avatar ? (
-                    <img
-                      src={u.avatar}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
+                    <img src={u.avatar} alt="" className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-xs font-bold text-gray-500">
                       {u.username.charAt(0).toUpperCase()}
@@ -328,9 +301,7 @@ function AuditRow({ entry }: { entry: AuditEntry }) {
   });
 
   const actor = entry.whodunnit_user;
-  const actorName =
-    actor?.username ??
-    (entry.whodunnit ? `User #${entry.whodunnit}` : "System");
+  const actorName = actor?.username ?? (entry.whodunnit ? `User #${entry.whodunnit}` : "System");
 
   const itemLabel = entry.item_type.replace("::", " › ");
 
@@ -348,11 +319,7 @@ function AuditRow({ entry }: { entry: AuditEntry }) {
         {/* Avatar */}
         <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-gray-200">
           {actor?.avatar ? (
-            <img
-              src={actor.avatar}
-              alt=""
-              className="h-full w-full object-cover"
-            />
+            <img src={actor.avatar} alt="" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-sm font-bold text-gray-500">
               {actorName.charAt(0).toUpperCase()}
@@ -379,10 +346,7 @@ function AuditRow({ entry }: { entry: AuditEntry }) {
         </span>
 
         {/* Date */}
-        <span
-          className="shrink-0 text-xs text-gray-400"
-          title={`${dateStr} ${timeStr}`}
-        >
+        <span className="shrink-0 text-xs text-gray-400" title={`${dateStr} ${timeStr}`}>
           {dateStr} · {timeStr}
         </span>
 
@@ -405,16 +369,13 @@ function AuditRow({ entry }: { entry: AuditEntry }) {
         <div className="border-t border-gray-100 px-4 pt-3 pb-4">
           <div className="mb-2 flex flex-wrap gap-4 text-xs text-gray-500">
             <span>
-              <span className="font-semibold text-gray-700">Version ID:</span>{" "}
-              {entry.id}
+              <span className="font-semibold text-gray-700">Version ID:</span> {entry.id}
             </span>
             <span>
-              <span className="font-semibold text-gray-700">Item type:</span>{" "}
-              {entry.item_type}
+              <span className="font-semibold text-gray-700">Item type:</span> {entry.item_type}
             </span>
             <span>
-              <span className="font-semibold text-gray-700">Item ID:</span>{" "}
-              {entry.item_id}
+              <span className="font-semibold text-gray-700">Item ID:</span> {entry.item_id}
             </span>
             {entry.whodunnit && (
               <a
@@ -427,13 +388,10 @@ function AuditRow({ entry }: { entry: AuditEntry }) {
             )}
           </div>
 
-          {entry.object_changes &&
-          Object.keys(entry.object_changes).length > 0 ? (
+          {entry.object_changes && Object.keys(entry.object_changes).length > 0 ? (
             <ChangeDiff changes={entry.object_changes} />
           ) : (
-            <p className="text-xs text-gray-400 italic">
-              No change data recorded for this event.
-            </p>
+            <p className="text-xs text-gray-400 italic">No change data recorded for this event.</p>
           )}
         </div>
       )}
@@ -461,9 +419,7 @@ export default function AuditLog({
     date_from: date_from || "",
     date_to: date_to || "",
   });
-  const [selectedActor, setSelectedActor] = useState<AuditUser | null>(
-    whodunnit_user ?? null,
-  );
+  const [selectedActor, setSelectedActor] = useState<AuditUser | null>(whodunnit_user ?? null);
 
   function set(key: keyof typeof filters, value: string) {
     setFilters((f) => ({ ...f, [key]: value }));
@@ -487,11 +443,7 @@ export default function AuditLog({
   }
 
   function goToPage(page: number) {
-    router.get(
-      "/admin/audit-log",
-      { ...filters, page },
-      { preserveScroll: true },
-    );
+    router.get("/admin/audit-log", { ...filters, page }, { preserveScroll: true });
   }
 
   const inputCls =
@@ -617,9 +569,7 @@ export default function AuditLog({
           <div className="mt-6 flex items-center justify-between text-sm text-gray-600">
             <button
               disabled={!pagination.prev_page}
-              onClick={() =>
-                pagination.prev_page && goToPage(pagination.prev_page)
-              }
+              onClick={() => pagination.prev_page && goToPage(pagination.prev_page)}
               className="cursor-pointer rounded-md border px-3 py-1 hover:bg-gray-50 disabled:cursor-default disabled:opacity-40"
             >
               ← Prev
@@ -629,9 +579,7 @@ export default function AuditLog({
             </span>
             <button
               disabled={!pagination.next_page}
-              onClick={() =>
-                pagination.next_page && goToPage(pagination.next_page)
-              }
+              onClick={() => pagination.next_page && goToPage(pagination.next_page)}
               className="cursor-pointer rounded-md border px-3 py-1 hover:bg-gray-50 disabled:cursor-default disabled:opacity-40"
             >
               Next →

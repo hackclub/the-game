@@ -53,13 +53,7 @@ function relativeDate(dateStr: string): string {
   return "just now";
 }
 
-export default function Orders({
-  orders,
-  pagination,
-  items,
-  status,
-  item_id,
-}: Props) {
+export default function Orders({ orders, pagination, items, status, item_id }: Props) {
   const [newStatus, setNewStatus] = useState(status || "");
   const [newItemId, setNewItemId] = useState<number | "">(item_id || "");
   const [itemSearch, setItemSearch] = useState("");
@@ -77,11 +71,7 @@ export default function Orders({
   }
 
   function goToPage(page: number) {
-    router.get(
-      "/admin/orders",
-      { page, status, item_id },
-      { preserveScroll: true },
-    );
+    router.get("/admin/orders", { page, status, item_id }, { preserveScroll: true });
   }
 
   return (
@@ -119,9 +109,7 @@ export default function Orders({
               size={4}
               className="rounded-b-md border-2 border-black px-2 py-1 text-sm"
               value={newItemId}
-              onChange={(e) =>
-                setNewItemId(e.target.value ? Number(e.target.value) : "")
-              }
+              onChange={(e) => setNewItemId(e.target.value ? Number(e.target.value) : "")}
             >
               <option value="">All items</option>
               {filteredItems.map((i) => (

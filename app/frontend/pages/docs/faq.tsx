@@ -7,12 +7,11 @@ const faqs = [
     q: "What is Hack Club: The Game?",
     a: (
       <>
-        Hack Club: The Game is a Hack Club event happening from May 22nd to May
-        24th 2026 in New York City. You and 100 other Hack Clubbers from all
-        over the world will come together in teams to complete challenges and
-        conquer all of Manhattan. You&apos;ll explore the city, make new
-        friendships, and embark on an adventure of a lifetime. It&apos;s
-        inspired by the YouTube Series Jet Lag: The Game
+        Hack Club: The Game is a Hack Club event happening from May 22nd to May 24th 2026 in New
+        York City. You and 100 other Hack Clubbers from all over the world will come together in
+        teams to complete challenges and conquer all of Manhattan. You&apos;ll explore the city,
+        make new friendships, and embark on an adventure of a lifetime. It&apos;s inspired by the
+        YouTube Series Jet Lag: The Game
       </>
     ),
   },
@@ -48,8 +47,7 @@ const faqs = [
     q: "I need a letter for visa applications, where can I get one?",
     a: (
       <>
-        When you hit 20 hours, you can request a visa letter. You can apply for
-        a visa letter at{" "}
+        When you hit 20 hours, you can request a visa letter. You can apply for a visa letter at{" "}
         <a
           href="https://visas.hackclub.com"
           target="_blank"
@@ -66,11 +64,10 @@ const faqs = [
     q: "Is there any way to get an expedited letter for visa applications before I hit 20 hours?",
     a: (
       <>
-        Yes, you can request a visa application letter earlier if any of your
-        projects have a golden ticket. Golden tickets are given out by reviewers
-        if they think your project is really cool and/or high-quality (no slop,
-        no generic projects, etc.). After you receive a golden ticket, you can
-        apply at{" "}
+        Yes, you can request a visa application letter earlier if any of your projects have a golden
+        ticket. Golden tickets are given out by reviewers if they think your project is really cool
+        and/or high-quality (no slop, no generic projects, etc.). After you receive a golden ticket,
+        you can apply at{" "}
         <a
           href="https://visas.hackclub.com"
           target="_blank"
@@ -121,13 +118,8 @@ export default function FaqPage() {
         </div>
 
         {faqs.map((faq) => (
-          <div
-            key={faq.q}
-            className="rounded-2xl border-2 border-black bg-white p-6"
-          >
-            <h2 className="smoothing-black mb-3 text-2xl font-bold tracking-[-0.02em]">
-              {faq.q}
-            </h2>
+          <div key={faq.q} className="rounded-2xl border-2 border-black bg-white p-6">
+            <h2 className="smoothing-black mb-3 text-2xl font-bold tracking-[-0.02em]">{faq.q}</h2>
             <p className="smoothing-black text-lg text-black/80">{faq.a}</p>
           </div>
         ))}
@@ -144,10 +136,7 @@ export default function FaqPage() {
               help slack channel
             </a>
             , or email us at{" "}
-            <a
-              href="mailto:hctg@hackclub.com"
-              className="font-semibold underline"
-            >
+            <a href="mailto:hctg@hackclub.com" className="font-semibold underline">
               hctg@hackclub.com
             </a>
             .

@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ruby:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [brakeman, bundler-audit, rubocop]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true
+      - if: matrix.check == 'brakeman'
+        run: bundle exec brakeman --no-pager --exit-on-warn --exit-on-error
+      - if: matrix.check == 'bundler-audit'
+        run: bundle exec bundler-audit check --update
+      - if: matrix.check == 'rubocop'
+        run: bundle exec rubocop -f github
+
+  js:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [check, lint, "format:check", knip, audit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - if: matrix.check != 'audit'
+        run: bun run ${{ matrix.check }}
+      - if: matrix.check == 'audit'
+        run: bun audit
+
+  image:
+    name: Build image
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build --pull -t the-game-test .
+      - name: Smoke test HTTP
+        run: |
+          docker run -d --name smoke --network host \
+            -e DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/game \
+            -e SECRET_KEY_BASE="$(openssl rand -hex 64)" \
+            -e DRY_RUN=1 \
+            -e R2_BUCKET=ci -e R2_ENDPOINT=https://r2.invalid \
+            -e R2_ACCESS_KEY_ID=ci -e R2_SECRET_ACCESS_KEY=ci \
+            the-game-test
+          trap "docker logs smoke; docker rm -f smoke" EXIT
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:3000/up
+          curl --fail -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/

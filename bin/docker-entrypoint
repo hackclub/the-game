@@ -1,8 +1,5 @@
-#!/bin/bash -e
+#!/usr/bin/env ruby
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
-  ./bin/rails db:prepare
-fi
+system("ruby", "bin/rails", "db:prepare", exception: true) if ARGV.include?("server")
 
-exec "${@}"
+exec(*ARGV)

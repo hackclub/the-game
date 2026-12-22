@@ -16,12 +16,7 @@ interface Props {
   pagination: Pagination;
 }
 
-export default function Orders({
-  transfers,
-  status,
-  pagination,
-  users,
-}: Props) {
+export default function Orders({ transfers, status, pagination, users }: Props) {
   const [newStatus, setNewStatus] = useState(status || "");
 
   const [colDefs] = useState([
@@ -30,10 +25,7 @@ export default function Orders({
       headerName: "Transfer ID",
       cellRenderer: (field: any) => {
         return (
-          <a
-            className="text-blue-500 underline"
-            href={`/ticket_transfers/${field.value}`}
-          >
+          <a className="text-blue-500 underline" href={`/ticket_transfers/${field.value}`}>
             {field.value}
           </a>
         );
@@ -44,10 +36,7 @@ export default function Orders({
       headerName: "From User",
       cellRenderer: (field: any) => {
         return (
-          <a
-            className="text-blue-500 underline"
-            href={`/admin/users/${field.value}`}
-          >
+          <a className="text-blue-500 underline" href={`/admin/users/${field.value}`}>
             {users.find((u) => u.id == field.value)?.username}
           </a>
         );
@@ -58,10 +47,7 @@ export default function Orders({
       headerName: "To User",
       cellRenderer: (field: any) => {
         return (
-          <a
-            className="text-blue-500 underline"
-            href={`/admin/users/${field.value}`}
-          >
+          <a className="text-blue-500 underline" href={`/admin/users/${field.value}`}>
             {users.find((u) => u.id == field.value)?.username}
           </a>
         );
@@ -74,19 +60,11 @@ export default function Orders({
   ]);
 
   function goToPage(page: number) {
-    router.get(
-      "/admin/ticket_transfers",
-      { page, status },
-      { preserveScroll: true },
-    );
+    router.get("/admin/ticket_transfers", { page, status }, { preserveScroll: true });
   }
 
   function search() {
-    router.get(
-      "/admin/ticket_transfers",
-      { status: newStatus },
-      { preserveScroll: true },
-    );
+    router.get("/admin/ticket_transfers", { status: newStatus }, { preserveScroll: true });
   }
 
   return (
@@ -112,10 +90,7 @@ export default function Orders({
           </button>
         ))}
 
-        <button
-          className="cursor-pointer rounded-md border bg-white px-3 py-2"
-          onClick={search}
-        >
+        <button className="cursor-pointer rounded-md border bg-white px-3 py-2" onClick={search}>
           Apply
         </button>
       </div>
@@ -131,10 +106,7 @@ export default function Orders({
 
       <div className="mt-4 flex gap-2">
         {pagination.prev_page && (
-          <button
-            className="cursor-pointer"
-            onClick={() => goToPage(pagination.prev_page)}
-          >
+          <button className="cursor-pointer" onClick={() => goToPage(pagination.prev_page)}>
             ← Prev
           </button>
         )}
@@ -144,10 +116,7 @@ export default function Orders({
         </span>
 
         {pagination.next_page && (
-          <button
-            className="cursor-pointer"
-            onClick={() => goToPage(pagination.next_page)}
-          >
+          <button className="cursor-pointer" onClick={() => goToPage(pagination.next_page)}>
             Next →
           </button>
         )}

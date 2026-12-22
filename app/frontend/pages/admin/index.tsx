@@ -39,9 +39,7 @@ interface QuickStats {
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col rounded-md border border-gray-200 bg-white px-4 py-3">
-      <span className="text-xs font-medium tracking-wide text-gray-500 uppercase">
-        {label}
-      </span>
+      <span className="text-xs font-medium tracking-wide text-gray-500 uppercase">{label}</span>
       <span className="text-2xl font-bold text-gray-900 tabular-nums">
         {value.toLocaleString()}
       </span>
@@ -158,14 +156,13 @@ export default function AdminPage() {
               <span className="text-sm font-semibold text-gray-900">
                 Who can ship:{" "}
                 {
-                  SHIPPING_MODE_OPTIONS.find(
-                    (o) => o.value === platform_setting.shipping_mode,
-                  )?.label
+                  SHIPPING_MODE_OPTIONS.find((o) => o.value === platform_setting.shipping_mode)
+                    ?.label
                 }
               </span>
               <span className="text-xs text-gray-500">
-                Controls who can ship or re-ship projects. Admins can always
-                ship regardless of this setting.
+                Controls who can ship or re-ship projects. Admins can always ship regardless of this
+                setting.
               </span>
             </div>
             <div className="flex shrink-0 gap-2">
@@ -194,16 +191,11 @@ export default function AdminPage() {
             <div className="flex flex-col">
               <span className="text-sm font-semibold text-gray-900">
                 Who can buy from the shop:{" "}
-                {
-                  SHOP_MODE_OPTIONS.find(
-                    (o) => o.value === platform_setting.shop_mode,
-                  )?.label
-                }
+                {SHOP_MODE_OPTIONS.find((o) => o.value === platform_setting.shop_mode)?.label}
               </span>
               <span className="text-xs text-gray-500">
-                Controls who can purchase shop items. Admins can always buy
-                regardless of this setting. "Nobody" shows a shop-closed
-                thank-you message and blocks purchases.
+                Controls who can purchase shop items. Admins can always buy regardless of this
+                setting. "Nobody" shows a shop-closed thank-you message and blocks purchases.
               </span>
             </div>
             <div className="flex shrink-0 gap-2">
@@ -228,10 +220,7 @@ export default function AdminPage() {
             <StatCard label="Total Users" value={quick_stats.total_users} />
             <StatCard label="Approved" value={quick_stats.projects_approved} />
             <StatCard label="Review Queue" value={quick_stats.review_queue} />
-            <StatCard
-              label="Pending Orders"
-              value={quick_stats.pending_orders}
-            />
+            <StatCard label="Pending Orders" value={quick_stats.pending_orders} />
           </div>
         )}
 
@@ -276,11 +265,7 @@ export default function AdminPage() {
                   title="Projects"
                   description="Manage published projects"
                 />
-                <NavCard
-                  href="/admin/users"
-                  title="Users"
-                  description="View all users"
-                />
+                <NavCard href="/admin/users" title="Users" description="View all users" />
                 <NavCard
                   href="/admin/items"
                   title="Shop Items"
@@ -297,9 +282,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        <div
-          className={`mb-6 grid grid-cols-1 gap-6 ${isAdmin ? "md:grid-cols-2" : ""}`}
-        >
+        <div className={`mb-6 grid grid-cols-1 gap-6 ${isAdmin ? "md:grid-cols-2" : ""}`}>
           <div>
             <SectionHeading>Fulfillment</SectionHeading>
             <div className="flex flex-col gap-2">

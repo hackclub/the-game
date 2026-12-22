@@ -30,9 +30,7 @@ export default function ReviewForm({
   const { props } = usePage();
   const isHq = props.user.is_admin;
 
-  const seconds =
-    review?.approved_seconds ??
-    project.total_seconds - project.approved_seconds;
+  const seconds = review?.approved_seconds ?? project.total_seconds - project.approved_seconds;
 
   const { data, setData, post, patch, reset, processing } = useForm({
     review_type: review?.review_type ?? "comment",
@@ -59,8 +57,7 @@ export default function ReviewForm({
   }, [data.content, data.admin_content]);
 
   function insertQuickResponse(text: string) {
-    const field =
-      data.review_type === "comment" && adminOnly ? "admin_content" : "content";
+    const field = data.review_type === "comment" && adminOnly ? "admin_content" : "content";
     const current = data[field];
     setData(field, current ? `${current}\n\n${text}` : text);
     setShowQuickResponses(false);
@@ -83,10 +80,7 @@ export default function ReviewForm({
   }
 
   return (
-    <form
-      className="mt-6 flex w-full flex-col gap-4 px-4 md:px-0"
-      onSubmit={submitReview}
-    >
+    <form className="mt-6 flex w-full flex-col gap-4 px-4 md:px-0" onSubmit={submitReview}>
       <div className="flex items-center gap-4">
         <select
           className="border-[#cacaca] bg-[#d9d9d9] py-2 pr-12 pl-6 text-lg outline-none"
@@ -183,11 +177,7 @@ export default function ReviewForm({
       )}
       <textarea
         className="h-[117px] resize-none border-[#cacaca] bg-[#d9d9d9] p-4 text-xl outline-none"
-        value={
-          data.review_type === "comment" && adminOnly
-            ? data.admin_content
-            : data.content
-        }
+        value={data.review_type === "comment" && adminOnly ? data.admin_content : data.content}
         onChange={(e) => {
           if (data.review_type === "comment" && adminOnly) {
             setData("admin_content", e.target.value);
@@ -211,8 +201,8 @@ export default function ReviewForm({
       )}
       {!isHq && data.review_type === "approval" && (
         <p className="rounded-md border-2 border-dashed border-yellow-600 bg-yellow-100 p-3 text-base text-yellow-800">
-          Your approval will be queued for an HQ reviewer to authorize before
-          it's published to the user and sent to Airtable.
+          Your approval will be queued for an HQ reviewer to authorize before it's published to the
+          user and sent to Airtable.
         </p>
       )}
       <button

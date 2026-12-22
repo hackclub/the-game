@@ -27,15 +27,11 @@ export default function ShowProject() {
   const { project, ships, hackatime_projects, tags, user } = props;
 
   const showUserInfo =
-    (user.is_admin || user.is_reviewer || user.is_fulfiller) &&
-    project.user?.id !== user.id;
+    (user.is_admin || user.is_reviewer || user.is_fulfiller) && project.user?.id !== user.id;
 
   return (
     <Layout>
-      <PageHeading
-        eyebrow="Projects"
-        title={project.title ?? "Untitled Project"}
-      />
+      <PageHeading eyebrow="Projects" title={project.title ?? "Untitled Project"} />
 
       <div className={`${showUserInfo && "grid grid-cols-2"}`}>
         <div>
@@ -46,9 +42,7 @@ export default function ShowProject() {
                 {formatTime(project.reported_seconds)}
               </span>
             </div>
-            <span className="text-lg text-gray-600 italic">
-              {project.status}
-            </span>
+            <span className="text-lg text-gray-600 italic">{project.status}</span>
           </div>
 
           {project.real_approved_seconds > 0 && (
@@ -57,11 +51,8 @@ export default function ShowProject() {
               {project.aasm_state === "approved" &&
                 project.reported_seconds > project.approved_seconds && (
                   <span className="text-yellow-600">
-                    (
-                    {formatTime(
-                      project.reported_seconds - project.approved_seconds,
-                    )}{" "}
-                    not yet shipped)
+                    ({formatTime(project.reported_seconds - project.approved_seconds)} not yet
+                    shipped)
                   </span>
                 )}
             </p>
@@ -69,13 +60,10 @@ export default function ShowProject() {
 
           {project.aasm_state === "submitted" && (
             <p className="px-4 text-lg text-yellow-600 md:px-16">
-              {formatTime(project.total_seconds - project.approved_seconds)}{" "}
-              under review{" "}
+              {formatTime(project.total_seconds - project.approved_seconds)} under review{" "}
               {project.reported_seconds > project.total_seconds && (
                 <>
-                  (
-                  {formatTime(project.reported_seconds - project.total_seconds)}{" "}
-                  not yet shipped)
+                  ({formatTime(project.reported_seconds - project.total_seconds)} not yet shipped)
                 </>
               )}
             </p>
@@ -99,9 +87,7 @@ export default function ShowProject() {
                   Demo
                 </a>
               )}
-              {project.demo_link && project.repo_link && (
-                <span className="text-gray-400">|</span>
-              )}
+              {project.demo_link && project.repo_link && <span className="text-gray-400">|</span>}
               {project.repo_link && (
                 <a
                   className="text-lg underline"
@@ -115,11 +101,7 @@ export default function ShowProject() {
             </div>
           )}
 
-          <ProjectForm
-            project={project}
-            hackatime_projects={hackatime_projects}
-            tags={tags}
-          />
+          <ProjectForm project={project} hackatime_projects={hackatime_projects} tags={tags} />
         </div>
         {showUserInfo && (
           <div className="py-5 text-xl">
@@ -145,8 +127,8 @@ export default function ShowProject() {
                 )}
                 <p>{project.user!.email}</p>
                 <p>
-                  <span className="font-semibold">Hackatime ID:</span>{" "}
-                  {project.user!.hackatime_id} (
+                  <span className="font-semibold">Hackatime ID:</span> {project.user!.hackatime_id}{" "}
+                  (
                   <a
                     href={`https://joe.fraud.hackclub.com/profile/${project.user!.hackatime_id}`}
                     className="text-blue-500 underline"

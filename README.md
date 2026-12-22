@@ -18,11 +18,9 @@ Setting up the platform is roughly the same as setting up any other Rails app.
 
 ### Prerequisites
 
-- **Ruby 3.4.7**: we recommend [rbenv](https://github.com/rbenv/rbenv) or [mise](https://mise.jdx.dev/)
-- **Node.js 22+**: install via [nvm](https://github.com/nvm-sh/nvm), [fnm](https://github.com/Schniz/fnm), or [mise](https://mise.jdx.dev/)
-- **PostgreSQL 16**: easiest via [Docker](https://www.docker.com/)
-
-Redis is **not required** for local development, but strongly recommended for production.
+- **Ruby 4.0**: we recommend [rbenv](https://github.com/rbenv/rbenv) or [mise](https://mise.jdx.dev/)
+- **Bun**: install from [bun.sh](https://bun.sh) or via [mise](https://mise.jdx.dev/)
+- **PostgreSQL 18+**: easiest via [Docker](https://www.docker.com/)
 
 ### 1. Clone and configure
 
@@ -54,7 +52,7 @@ docker run -d \
   -e POSTGRES_USER=postgres \
   -e POSTGRES_PASSWORD=password \
   -p 5432:5432 \
-  postgres:16
+  postgres:18
 ```
 
 If you already have Postgres running locally, just update `DATABASE_URL` in your `.env` accordingly.

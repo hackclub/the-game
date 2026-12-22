@@ -7,10 +7,7 @@ interface TestProjectCardProps {
   variant?: "default" | "homepage";
 }
 
-export default function TestProjectCard({
-  project,
-  variant = "default",
-}: TestProjectCardProps) {
+export default function TestProjectCard({ project, variant = "default" }: TestProjectCardProps) {
   const isHomepage = variant === "homepage";
   const gold = project.high_quality;
   const goldStyle = gold ? { borderColor: "#FFD700" } : undefined;

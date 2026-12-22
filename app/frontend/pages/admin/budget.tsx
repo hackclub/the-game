@@ -31,15 +31,7 @@ interface Props {
   total_user_balance_tickets: number;
 }
 
-function StatCard({
-  label,
-  value,
-  sublabel,
-}: {
-  label: string;
-  value: string;
-  sublabel?: string;
-}) {
+function StatCard({ label, value, sublabel }: { label: string; value: string; sublabel?: string }) {
   return (
     <div className="flex min-w-48 flex-col gap-1 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
       <span className="text-3xl font-bold tabular-nums">{value}</span>
@@ -57,20 +49,13 @@ function fmt(n: number): string {
   });
 }
 
-export default function Budget({
-  items: initialItems,
-  orders,
-  total_user_balance_tickets,
-}: Props) {
+export default function Budget({ items: initialItems, orders, total_user_balance_tickets }: Props) {
   const [items, setItems] = useState(initialItems);
   const [ticketRate, setTicketRate] = useState(8.5);
   const itemGridRef = useRef<AgGridReact>(null);
   const orderGridRef = useRef<AgGridReact>(null);
 
-  const itemsById = useMemo(
-    () => Object.fromEntries(items.map((i) => [i.id, i])),
-    [items],
-  );
+  const itemsById = useMemo(() => Object.fromEntries(items.map((i) => [i.id, i])), [items]);
 
   const totalShopRealPrice = orders.reduce((sum, o) => {
     const item = itemsById[o.item_id];
@@ -82,29 +67,20 @@ export default function Budget({
 
   const combinedTotal = totalShopRealPrice + totalUserBalanceDollars;
 
-  const saveRealPrice = useCallback(
-    async (itemId: number, realPrice: number | null) => {
-      const csrfToken = document
-        .querySelector('meta[name="csrf-token"]')
-        ?.getAttribute("content");
+  const saveRealPrice = useCallback(async (itemId: number, realPrice: number | null) => {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content");
 
-      await fetch(`/admin/budget/items/${itemId}/real_price`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRF-Token": csrfToken || "",
-        },
-        body: JSON.stringify({ real_price: realPrice }),
-      });
+    await fetch(`/admin/budget/items/${itemId}/real_price`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken || "",
+      },
+      body: JSON.stringify({ real_price: realPrice }),
+    });
 
-      setItems((prev) =>
-        prev.map((i) =>
-          i.id === itemId ? { ...i, real_price: realPrice } : i,
-        ),
-      );
-    },
-    [],
-  );
+    setItems((prev) => prev.map((i) => (i.id === itemId ? { ...i, real_price: realPrice } : i)));
+  }, []);
 
   const itemColDefs = useMemo(
     () => [
@@ -127,8 +103,7 @@ export default function Budget({
         headerName: "Real Price ($)",
         width: 140,
         editable: true,
-        valueFormatter: (params: any) =>
-          params.value != null ? fmt(params.value) : "—",
+        valueFormatter: (params: any) => (params.value != null ? fmt(params.value) : "—"),
         valueSetter: (params: any) => {
           const raw = params.newValue;
           const parsed = raw === "" || raw == null ? null : parseFloat(raw);
@@ -155,10 +130,7 @@ export default function Budget({
         headerName: "User",
         flex: 1,
         cellRenderer: (params: any) => (
-          <a
-            className="text-blue-500 underline"
-            href={`/admin/users/${params.data.user_id}`}
-          >
+          <a className="text-blue-500 underline" href={`/admin/users/${params.data.user_id}`}>
             {params.value}
           </a>
         ),
@@ -177,15 +149,13 @@ export default function Budget({
           const rp = item?.real_price ?? 0;
           return rp * params.data.quantity;
         },
-        valueFormatter: (params: any) =>
-          params.value > 0 ? fmt(params.value) : "—",
+        valueFormatter: (params: any) => (params.value > 0 ? fmt(params.value) : "—"),
       },
       {
         field: "created_at" as const,
         headerName: "Date",
         width: 130,
-        valueFormatter: (params: any) =>
-          new Date(params.value).toLocaleDateString(),
+        valueFormatter: (params: any) => new Date(params.value).toLocaleDateString(),
       },
     ],
     [itemsById],
@@ -202,9 +172,7 @@ export default function Budget({
         </div>
 
         <div className="mb-6 flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <label className="text-sm font-medium text-gray-700">
-            Ticket-to-dollar rate
-          </label>
+          <label className="text-sm font-medium text-gray-700">Ticket-to-dollar rate</label>
           <span className="text-sm text-gray-400">$</span>
           <input
             type="number"

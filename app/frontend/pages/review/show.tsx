@@ -17,17 +17,10 @@ interface Props {
   hackatime_projects: HackatimeProject[];
 }
 
-export default function ReviewShow({
-  project,
-  ships,
-  hackatime_projects,
-}: Props) {
+export default function ReviewShow({ project, ships, hackatime_projects }: Props) {
   return (
     <Layout>
-      <PageHeading
-        eyebrow="Review"
-        title={project.title ?? "Untitled Project"}
-      />
+      <PageHeading eyebrow="Review" title={project.title ?? "Untitled Project"} />
       <div className="px-8 py-6">
         <div className="flex gap-6">
           <div className="min-w-0 flex-1">
@@ -38,9 +31,7 @@ export default function ReviewShow({
                   {formatTime(project.reported_seconds)}
                 </span>
               </div>
-              <span className="text-lg text-gray-600 italic">
-                {project.status}
-              </span>
+              <span className="text-lg text-gray-600 italic">{project.status}</span>
             </div>
 
             {project.real_approved_seconds > 0 && (
@@ -50,11 +41,8 @@ export default function ReviewShow({
                   project.reported_seconds > project.approved_seconds && (
                     <span className="text-yellow-600">
                       {" "}
-                      (
-                      {formatTime(
-                        project.reported_seconds - project.approved_seconds,
-                      )}{" "}
-                      not yet shipped)
+                      ({formatTime(project.reported_seconds - project.approved_seconds)} not yet
+                      shipped)
                     </span>
                   )}
               </p>
@@ -63,31 +51,23 @@ export default function ReviewShow({
             {project.aasm_state === "submitted" && (
               <>
                 <p className="mt-1 text-lg text-yellow-600">
-                  {formatTime(project.total_seconds - project.approved_seconds)}{" "}
-                  under review
+                  {formatTime(project.total_seconds - project.approved_seconds)} under review
                   {project.reported_seconds > project.total_seconds && (
                     <>
                       {" "}
-                      (
-                      {formatTime(
-                        project.reported_seconds - project.total_seconds,
-                      )}{" "}
-                      not yet shipped)
+                      ({formatTime(project.reported_seconds - project.total_seconds)} not yet
+                      shipped)
                     </>
                   )}
                 </p>
                 {hackatime_projects.length > 0 && (
                   <div className="mt-2">
-                    <p className="text-sm font-semibold text-gray-600">
-                      Hackatime projects:
-                    </p>
+                    <p className="text-sm font-semibold text-gray-600">Hackatime projects:</p>
                     <ul className="mt-1 list-inside list-disc text-sm text-gray-600">
                       {hackatime_projects.map((hp) => (
                         <li key={hp.id}>
                           {hp.name}{" "}
-                          <span className="text-gray-500">
-                            ({formatTime(hp.total_seconds)})
-                          </span>
+                          <span className="text-gray-500">({formatTime(hp.total_seconds)})</span>
                         </li>
                       ))}
                     </ul>
@@ -97,9 +77,7 @@ export default function ReviewShow({
             )}
 
             {project.high_quality && (
-              <p className="mt-1 font-semibold text-yellow-600 italic">
-                🎫 Golden ticket winner!
-              </p>
+              <p className="mt-1 font-semibold text-yellow-600 italic">🎫 Golden ticket winner!</p>
             )}
 
             {project.screenshot && (
@@ -115,9 +93,7 @@ export default function ReviewShow({
             {project.desc && (
               <div className="mb-6">
                 <h2 className="mb-1 text-xl font-semibold">Description</h2>
-                <p className="max-w-2xl text-lg wrap-break-word text-gray-700">
-                  {project.desc}
-                </p>
+                <p className="max-w-2xl text-lg wrap-break-word text-gray-700">{project.desc}</p>
               </div>
             )}
 
@@ -180,8 +156,7 @@ export default function ReviewShow({
                 </p>
                 <p className="text-gray-600">{project.user!.email}</p>
                 <p>
-                  <span className="font-semibold">Hackatime:</span>{" "}
-                  {project.user!.hackatime_id} (
+                  <span className="font-semibold">Hackatime:</span> {project.user!.hackatime_id} (
                   <a
                     href={`https://joe.fraud.hackclub.com/profile/${project.user!.hackatime_id}`}
                     target="_blank"

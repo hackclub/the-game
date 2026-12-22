@@ -5,9 +5,7 @@ import { humanize } from "@/utils/humanize";
 
 export default function MissingAccountFields() {
   const { props } = usePage();
-  const missingFields = ACCOUNT_REQUIRED_FIELDS.filter(
-    (f) => !props.user[f as keyof PrivateUser],
-  );
+  const missingFields = ACCOUNT_REQUIRED_FIELDS.filter((f) => !props.user[f as keyof PrivateUser]);
 
   return (
     <>
@@ -16,7 +14,9 @@ export default function MissingAccountFields() {
           <p>Your profile is missing the following information:</p>
           <ul className="list-disc">
             {missingFields.map((f) => (
-              <li className="ml-5">{humanize(f)}</li>
+              <li key={f} className="ml-5">
+                {humanize(f)}
+              </li>
             ))}
           </ul>
           <p>

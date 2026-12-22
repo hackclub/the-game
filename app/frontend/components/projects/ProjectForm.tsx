@@ -58,11 +58,7 @@ function InputField({
 }: InputFieldProps) {
   return (
     <div className="flex w-full flex-col gap-1">
-      <FieldHeading
-        label={label}
-        description={description}
-        required={required}
-      />
+      <FieldHeading label={label} description={description} required={required} />
 
       <input
         className="mt-1 h-12 border-[#cacaca] bg-[#d9d9d9] px-4 text-xl transition-all"
@@ -99,11 +95,7 @@ function TextareaField({
 }: TextareaFieldProps) {
   return (
     <div className="flex flex-col gap-1">
-      <FieldHeading
-        label={label}
-        description={description}
-        required={required}
-      />
+      <FieldHeading label={label} description={description} required={required} />
       <textarea
         className="mt-1 h-[117px] resize-none border-[#cacaca] bg-[#d9d9d9] p-4 text-xl outline-none"
         value={value}
@@ -140,8 +132,7 @@ function PreShipChecklist({
   onConfirm: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const allPassed =
-    checks.every((c) => c.passed || c.optional) && !repoChecking;
+  const allPassed = checks.every((c) => c.passed || c.optional) && !repoChecking;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -176,13 +167,7 @@ function PreShipChecklist({
                           : "border-red-500 text-red-500",
                   )}
                 >
-                  {check.loading
-                    ? "…"
-                    : check.passed
-                      ? "✓"
-                      : check.optional
-                        ? "–"
-                        : "✗"}
+                  {check.loading ? "…" : check.passed ? "✓" : check.optional ? "–" : "✗"}
                 </span>
                 <span
                   className={clsx(
@@ -199,9 +184,7 @@ function PreShipChecklist({
                 </span>
               </div>
               {!check.loading && !check.passed && check.failHint && (
-                <span className="ml-9 text-sm text-red-500">
-                  {check.failHint}
-                </span>
+                <span className="ml-9 text-sm text-red-500">{check.failHint}</span>
               )}
               {check.hint && (
                 <span className="ml-9 text-sm text-gray-500">
@@ -220,9 +203,7 @@ function PreShipChecklist({
                 </span>
               )}
               {check.detail && (
-                <span className="ml-9 text-sm text-gray-600 italic">
-                  "{check.detail}"
-                </span>
+                <span className="ml-9 text-sm text-gray-600 italic">"{check.detail}"</span>
               )}
             </li>
           ))}
@@ -249,12 +230,7 @@ function PreShipChecklist({
   );
 }
 
-export default function ProjectForm({
-  hackatime_projects,
-  tags,
-  project,
-  tutorial,
-}: Props) {
+export default function ProjectForm({ hackatime_projects, tags, project, tutorial }: Props) {
   const { props } = usePage<SharedProps>();
   const { data, setData, post, patch, processing, errors, progress } = useForm({
     title: project?.title ?? "",
@@ -282,8 +258,7 @@ export default function ProjectForm({
   const hasDemoLink = !!data.demo_link;
   const hasScreenshot = data.screenshot !== null;
   const hasHackatimeProject =
-    Array.isArray(data.hackatime_project_keys) &&
-    data.hackatime_project_keys.length > 0;
+    Array.isArray(data.hackatime_project_keys) && data.hackatime_project_keys.length > 0;
   const hasRepoLink = data.repo_link.trim().length > 0;
   const hasAiDeclaration = data.ai_declaration.trim().length > 0;
 
@@ -330,9 +305,7 @@ export default function ProjectForm({
     }
     setRepoChecking(true);
     try {
-      const csrfToken = document
-        .querySelector('meta[name="csrf-token"]')
-        ?.getAttribute("content");
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content");
       const res = await fetch(`/projects/${project.id}/check_repo`, {
         method: "POST",
         headers: {
@@ -424,8 +397,8 @@ export default function ProjectForm({
 
         {tutorial && (
           <p className="text-lg text-[#565656] italic">
-            You don't need to fill these out right now, but you'll need them
-            before submitting your project!
+            You don't need to fill these out right now, but you'll need them before submitting your
+            project!
           </p>
         )}
 
@@ -445,10 +418,7 @@ export default function ProjectForm({
           value={data.repo_link}
           onChange={(value) => setData("repo_link", value)}
           onBlur={(value) => {
-            if (
-              value.startsWith("https://github.com/") &&
-              value.endsWith(".git")
-            ) {
+            if (value.startsWith("https://github.com/") && value.endsWith(".git")) {
               setData("repo_link", value.slice(0, -4));
             }
           }}
@@ -458,10 +428,7 @@ export default function ProjectForm({
         />
 
         <div className="flex flex-col gap-1">
-          <FieldHeading
-            label="Screenshot"
-            description="Upload a screenshot of your project"
-          />
+          <FieldHeading label="Screenshot" description="Upload a screenshot of your project" />
           {data.screenshot === 0 && (
             <div className="relative mt-1 h-52 w-fit">
               <img
@@ -485,9 +452,7 @@ export default function ProjectForm({
               className="mt-1 cursor-pointer border border-[#cacaca] bg-[#d9d9d9] p-4 font-bold"
               type="file"
               accept="image/jpeg,image/png,image/gif,image/tiff,image/webp,image/heic"
-              onChange={(e) =>
-                setData("screenshot", e.target.files?.[0] ?? null)
-              }
+              onChange={(e) => setData("screenshot", e.target.files?.[0] ?? null)}
             />
           )}
           {progress && (
@@ -520,15 +485,10 @@ export default function ProjectForm({
                     if (isSelected) {
                       setData(
                         "hackatime_project_keys",
-                        data.hackatime_project_keys.filter(
-                          (id) => id !== hp.id,
-                        ),
+                        data.hackatime_project_keys.filter((id) => id !== hp.id),
                       );
                     } else {
-                      setData("hackatime_project_keys", [
-                        ...data.hackatime_project_keys,
-                        hp.id,
-                      ]);
+                      setData("hackatime_project_keys", [...data.hackatime_project_keys, hp.id]);
                     }
                   }}
                 >
@@ -539,9 +499,7 @@ export default function ProjectForm({
           </div>
           {data.hackatime_project_keys.length > 0 && (
             <div className="mt-2">
-              <span className="text-lg font-semibold text-[#565656]">
-                Selected projects:
-              </span>
+              <span className="text-lg font-semibold text-[#565656]">Selected projects:</span>
               <div className="mt-1 flex flex-wrap gap-2">
                 {data.hackatime_project_keys.map((id) => {
                   const hp = hackatime_projects.find((p) => p.id === id);
@@ -559,9 +517,7 @@ export default function ProjectForm({
                           onClick={() =>
                             setData(
                               "hackatime_project_keys",
-                              data.hackatime_project_keys.filter(
-                                (k) => k !== id,
-                              ),
+                              data.hackatime_project_keys.filter((k) => k !== id),
                             )
                           }
                         >
@@ -577,10 +533,7 @@ export default function ProjectForm({
         </div>
 
         <div className="flex flex-col gap-1">
-          <FieldHeading
-            label="Tags"
-            description="Select applicable tags for this project"
-          />
+          <FieldHeading label="Tags" description="Select applicable tags for this project" />
           <select
             className="mt-1 border-[#cacaca] bg-[#d9d9d9] p-2 text-xl outline-none"
             multiple
@@ -593,11 +546,7 @@ export default function ProjectForm({
             disabled={disabled}
           >
             {tags.map((tag) => (
-              <option
-                key={tag.id}
-                value={tag.id}
-                selected={data.tags.includes(tag.id)}
-              >
+              <option key={tag.id} value={tag.id} selected={data.tags.includes(tag.id)}>
                 {tag.name}
               </option>
             ))}
@@ -639,11 +588,7 @@ export default function ProjectForm({
               type="submit"
               disabled={processing}
             >
-              <img
-                src={arrowIcon}
-                alt=""
-                className="h-5 w-5 transition-all group-hover:invert"
-              />
+              <img src={arrowIcon} alt="" className="h-5 w-5 transition-all group-hover:invert" />
               {project ? "Update project" : "Create project"}
             </button>
             {project && (
@@ -657,16 +602,13 @@ export default function ProjectForm({
                       )}
                       type="button"
                       onClick={openShipChecklist}
-                      disabled={
-                        processing || shipLocked || (!isAdmin && !idvVerified)
-                      }
+                      disabled={processing || shipLocked || (!isAdmin && !idvVerified)}
                     >
                       {shipLocked
                         ? "Shipping locked"
                         : !isAdmin && !idvVerified
                           ? "Verify to ship"
-                          : project.aasm_state === "approved" ||
-                              project.aasm_state === "rejected"
+                          : project.aasm_state === "approved" || project.aasm_state === "rejected"
                             ? "Re-ship"
                             : "Ship"}
                     </button>

@@ -50,11 +50,7 @@ export default function EditItem({
       <div className="grid grid-cols-5 gap-8">
         {/* Form */}
         <div className="col-span-3">
-          <ItemForm
-            item={item}
-            categories={categories}
-            className="flex flex-col gap-5"
-          />
+          <ItemForm item={item} categories={categories} className="flex flex-col gap-5" />
         </div>
 
         {/* Version history */}
@@ -87,16 +83,10 @@ export default function EditItem({
                           key={key}
                           className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm"
                         >
-                          <span className="font-mono text-xs font-medium text-gray-500">
-                            {key}
-                          </span>
-                          <span className="text-xs text-red-400 line-through">
-                            {String(from)}
-                          </span>
+                          <span className="font-mono text-xs font-medium text-gray-500">{key}</span>
+                          <span className="text-xs text-red-400 line-through">{String(from)}</span>
                           <span className="text-xs text-gray-400">→</span>
-                          <span className="text-xs font-semibold text-green-600">
-                            {String(to)}
-                          </span>
+                          <span className="text-xs font-semibold text-green-600">{String(to)}</span>
                         </div>
                       ))}
                     </div>

@@ -15,10 +15,9 @@ export default function HackClubFooter() {
         </h2>
 
         <p className="smoothing-white text-lg leading-relaxed text-white/90 lg:text-[22px]">
-          Hack Club is a 501(c)(3) nonprofit and network of 60k+ technical high
-          schoolers. We believe you learn best by building so we're creating
-          community and providing grants so you can make awesome projects. In
-          the past few years, we've{" "}
+          Hack Club is a 501(c)(3) nonprofit and network of 60k+ technical high schoolers. We
+          believe you learn best by building so we're creating community and providing grants so you
+          can make awesome projects. In the past few years, we've{" "}
           <a
             href="https://summer.hackclub.com"
             target="_blank"

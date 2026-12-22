@@ -19,16 +19,10 @@ export default function ReferralItem({ item }: { item: Item }) {
         )}
         <div className="flex-1">
           <div className="flex items-center gap-2">
-            <h2 className="smoothing-black text-2xl font-bold">
-              🎁 {item.name}
-            </h2>
-            <span className="rounded-full bg-[#fecb0d] px-3 py-1 text-sm font-bold">
-              FREE
-            </span>
+            <h2 className="smoothing-black text-2xl font-bold">🎁 {item.name}</h2>
+            <span className="rounded-full bg-[#fecb0d] px-3 py-1 text-sm font-bold">FREE</span>
           </div>
-          <p className="smoothing-black mt-1 text-lg text-gray-700">
-            {item.description}
-          </p>
+          <p className="smoothing-black mt-1 text-lg text-gray-700">{item.description}</p>
           <p className="mt-1 text-sm text-gray-500">
             You were referred — claim this item for free!
           </p>

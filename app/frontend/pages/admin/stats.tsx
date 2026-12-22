@@ -33,14 +33,6 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-8 mb-3 text-xl font-bold">{children}</h2>;
 }
 
-function StatRow({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <p>
-      <span className="font-bold">{label}:</span> {value}
-    </p>
-  );
-}
-
 export default function Stats({
   stats,
   activity_stats,
@@ -94,9 +86,7 @@ export default function Stats({
     <Layout>
       <div className="mb-6">
         <h1 className="text-3xl font-bold">Stats</h1>
-        <p className="text-gray-500 italic">
-          As of {new Date(stats.date).toLocaleString()}
-        </p>
+        <p className="text-gray-500 italic">As of {new Date(stats.date).toLocaleString()}</p>
       </div>
 
       <SectionHeading>Overview</SectionHeading>
@@ -156,39 +146,25 @@ export default function Stats({
         <FunnelChart width={700} height={540} margin={{ right: 30 }}>
           <Tooltip />
           <Funnel dataKey="value" data={funnelData}>
-            <LabelList
-              position="center"
-              fill="#000"
-              stroke="none"
-              dataKey="name"
-            />
+            <LabelList position="center" fill="#000" stroke="none" dataKey="name" />
           </Funnel>
         </FunnelChart>
         <div className="shrink-0 overflow-x-auto">
           <table className="border-collapse text-sm">
             <tbody>
               {funnelData.map((row, i) => {
-                const pct =
-                  i === 0
-                    ? 100
-                    : ((row.value / funnelData[0].value) * 100).toFixed(1);
+                const pct = i === 0 ? 100 : ((row.value / funnelData[0].value) * 100).toFixed(1);
                 const prevPct =
-                  i === 0
-                    ? null
-                    : ((row.value / funnelData[i - 1].value) * 100).toFixed(1);
+                  i === 0 ? null : ((row.value / funnelData[i - 1].value) * 100).toFixed(1);
                 return (
                   <tr key={row.name} className="border-b border-gray-100">
                     <td className="w-40 py-1 pr-4 font-medium">{row.name}</td>
                     <td className="w-20 py-1 pr-4 text-right tabular-nums">
                       {row.value.toLocaleString()}
                     </td>
-                    <td className="w-24 py-1 pr-4 text-gray-500">
-                      {pct}% of all
-                    </td>
+                    <td className="w-24 py-1 pr-4 text-gray-500">{pct}% of all</td>
                     {prevPct !== null && (
-                      <td className="py-1 text-xs text-gray-400">
-                        {prevPct}% of prev
-                      </td>
+                      <td className="py-1 text-xs text-gray-400">{prevPct}% of prev</td>
                     )}
                   </tr>
                 );
@@ -230,10 +206,7 @@ export default function Stats({
       </p>
       {orders_over_time.length > 0 ? (
         <ResponsiveContainer width="100%" height={220}>
-          <BarChart
-            data={orders_over_time}
-            margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
-          >
+          <BarChart data={orders_over_time} margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
             <XAxis
               dataKey="date"

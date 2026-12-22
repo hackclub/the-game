@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["app/frontend/entrypoints/*.{js,ts,tsx,css}", "app/frontend/pages/**/*.tsx"],
+  "project": ["app/frontend/**/*.{js,ts,tsx,css}"],
+  "paths": { "@/*": ["app/frontend/*"], "~/*": ["app/frontend/*"] }
+}

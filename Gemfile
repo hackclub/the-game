@@ -1,21 +1,15 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.1.3"
+gem "rails", "~> 8.1.4"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use PostgreSQL as the database for Active Record
-gem "pg", "~> 1.5"
+gem "pg", "~> 1.7"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
-# Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
-gem "importmap-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
 gem "turbo-rails"
-# Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
-gem "stimulus-rails"
-# Build JSON APIs with ease [https://github.com/rails/jbuilder]
-gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -25,30 +19,11 @@ gem "blazer"
 # Maps emoji shortcodes (e.g. :fire:) to their Unicode characters
 gem "gemoji"
 
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem "tzinfo-data", platforms: %i[ windows jruby ]
-
-# Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-gem "solid_queue"
-gem "solid_cable"
+# dhi.io/ruby has no zoneinfo
+gem "tzinfo-data"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
-
-# Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
-gem "kamal", require: false
-
-# Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
-gem "thruster", require: false
-
-# Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
-
-group :production do
-  gem "sidekiq"
-  gem "sidekiq-cron"
-  gem "redis"
-end
 
 group :development, :test do
   # Load environment variables from .env file
@@ -79,7 +54,7 @@ group :development do
 
   gem "actual_db_schema"
 
-  gem "bullet", "8.1.0"
+  gem "bullet", "~> 8.3"
 end
 
 group :test do
@@ -88,32 +63,32 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "inertia_rails", "~> 3.13"
+gem "inertia_rails", "~> 3.24"
 
-gem "vite_rails", "~> 3.0"
+gem "vite_rails", "~> 3.11"
 
 gem "paper_trail", "~> 17.0"
 
-gem "byebug", "~> 12.0", groups: [ :development, :test ]
+gem "byebug", "~> 13.0", groups: [ :development, :test ]
 
-gem "faraday", ">= 2.14.1"
+gem "faraday", "~> 2.17"
 
 gem "pundit", "~> 2.5"
 
-gem "aasm", "~> 5.5"
+gem "aasm", "~> 6.0"
 
 gem "acts_as_paranoid", "~> 0.11.0"
 
 gem "airctiverecord"
 
-gem "aws-sdk-s3", "~> 1.185", require: false
+gem "aws-sdk-s3", "~> 1.200", require: false
 
 gem "omniauth"
 gem "omniauth_openid_connect"
 
-gem "kaminari", "~> 1.2"
+gem "kaminari", "~> 1.3"
 
-gem "pg_search", "~> 2.3"
+gem "pg_search", "~> 2.4"
 
 gem "slack-ruby-client"
 

@@ -29,13 +29,9 @@ export default function Users({
 }: Props) {
   const [newQuery, setNewQuery] = useState(q || "");
   const [newPermission, setNewPermission] = useState(permission || "");
-  const [newNegativeBalance, setNewNegativeBalance] = useState(
-    negative_balance || false,
-  );
+  const [newNegativeBalance, setNewNegativeBalance] = useState(negative_balance || false);
   const [perPage, setPerPage] = useState(per_page || 25);
-  const [goToPageInput, setGoToPageInput] = useState(
-    String(pagination.current_page),
-  );
+  const [goToPageInput, setGoToPageInput] = useState(String(pagination.current_page));
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastServerQuery = useRef(q || "");
@@ -118,10 +114,7 @@ export default function Users({
       width: 80,
       cellRenderer: (field: any) => {
         return (
-          <a
-            href={`/admin/users/${field.value}`}
-            className="text-blue-500 underline"
-          >
+          <a href={`/admin/users/${field.value}`} className="text-blue-500 underline">
             {field.value}
           </a>
         );
@@ -133,13 +126,7 @@ export default function Users({
       width: 70,
       cellRenderer: (field: any) => {
         if (!field.value) return null;
-        return (
-          <img
-            className="h-8 w-8 rounded-full object-cover"
-            src={field.value}
-            alt=""
-          />
-        );
+        return <img className="h-8 w-8 rounded-full object-cover" src={field.value} alt="" />;
       },
       sortable: false,
       filter: false,
@@ -192,9 +179,7 @@ export default function Users({
         return (
           <button
             className="cursor-pointer rounded bg-blue-600 px-2 py-1 text-xs text-white hover:bg-blue-700"
-            onClick={() =>
-              router.post(`/admin/users/${field.data.id}/sync_to_platform`)
-            }
+            onClick={() => router.post(`/admin/users/${field.data.id}/sync_to_platform`)}
           >
             Sync to IRL
           </button>
@@ -244,10 +229,7 @@ export default function Users({
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {pagination.prev_page && (
-          <button
-            className="cursor-pointer"
-            onClick={() => goToPage(pagination.prev_page)}
-          >
+          <button className="cursor-pointer" onClick={() => goToPage(pagination.prev_page)}>
             &larr; Prev
           </button>
         )}
@@ -257,17 +239,12 @@ export default function Users({
         </span>
 
         {pagination.next_page && (
-          <button
-            className="cursor-pointer"
-            onClick={() => goToPage(pagination.next_page)}
-          >
+          <button className="cursor-pointer" onClick={() => goToPage(pagination.next_page)}>
             Next &rarr;
           </button>
         )}
 
-        <span className="ml-4 text-sm text-gray-600">
-          ({pagination.total_count} total)
-        </span>
+        <span className="ml-4 text-sm text-gray-600">({pagination.total_count} total)</span>
 
         <div className="ml-4 flex items-center gap-1">
           <label className="text-sm">Go to:</label>

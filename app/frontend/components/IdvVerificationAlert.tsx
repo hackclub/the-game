@@ -17,8 +17,7 @@ export default function IdvVerificationAlert() {
     >
       <span className="text-3xl font-bold">You aren't verified!</span>
       <span className="text-xl">
-        Verify your identity to be able to buy items from the shop and get your
-        projects reviewed.
+        Verify your identity to be able to buy items from the shop and get your projects reviewed.
       </span>
     </a>
   );

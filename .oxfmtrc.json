@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "public",
+    "node_modules",
+    "vendor",
+    "tmp",
+    "log",
+    "coverage",
+    "bun.lock",
+    "**/*.md",
+    "db",
+    "config",
+    "app/views",
+    "test"
+  ],
+  "sortTailwindcss": {
+    "stylesheet": "app/frontend/entrypoints/application.css"
+  }
+}

@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { router, usePage } from "@inertiajs/react";
+import { router } from "@inertiajs/react";
 import Layout from "@/layouts/layout";
 
 interface AdminItem {
@@ -44,13 +44,7 @@ interface Props {
   stats: Stats;
 }
 
-function RaffleSection({
-  leaderboard,
-  stats,
-}: {
-  leaderboard: LeaderboardEntry[];
-  stats: Stats;
-}) {
+function RaffleSection({ leaderboard, stats }: { leaderboard: LeaderboardEntry[]; stats: Stats }) {
   const [rolling, setRolling] = useState(false);
 
   const participants = useMemo(() => {
@@ -108,11 +102,7 @@ function RaffleSection({
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
                       {p.avatar ? (
-                        <img
-                          src={p.avatar}
-                          alt=""
-                          className="h-6 w-6 rounded-full"
-                        />
+                        <img src={p.avatar} alt="" className="h-6 w-6 rounded-full" />
                       ) : (
                         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-200 text-xs font-bold">
                           {p.username?.charAt(0) || "?"}
@@ -121,12 +111,8 @@ function RaffleSection({
                       <span>{p.username || "Anonymous"}</span>
                     </div>
                   </td>
-                  <td className="px-3 py-2 text-right font-bold">
-                    {p.total_raffle_entries}
-                  </td>
-                  <td className="px-3 py-2 text-right">
-                    {p.chance.toFixed(2)}%
-                  </td>
+                  <td className="px-3 py-2 text-right font-bold">{p.total_raffle_entries}</td>
+                  <td className="px-3 py-2 text-right">{p.chance.toFixed(2)}%</td>
                   <td className="px-3 py-2">
                     <div className="h-2 w-full rounded-full bg-gray-200">
                       <div
@@ -140,8 +126,8 @@ function RaffleSection({
             </tbody>
           </table>
           <p className="mt-3 text-sm text-gray-500">
-            {participants.length} participant{participants.length !== 1 && "s"}{" "}
-            • {stats.total_raffle_entries} total entries
+            {participants.length} participant{participants.length !== 1 && "s"} •{" "}
+            {stats.total_raffle_entries} total entries
           </p>
         </div>
       )}
@@ -149,12 +135,7 @@ function RaffleSection({
   );
 }
 
-export default function AdminReferrals({
-  program,
-  items,
-  leaderboard,
-  stats,
-}: Props) {
+export default function AdminReferrals({ program, items, leaderboard, stats }: Props) {
   const [form, setForm] = useState({
     active: program.active,
     referrer_raffle_entries: program.referrer_raffle_entries,
@@ -191,9 +172,7 @@ export default function AdminReferrals({
     <Layout>
       <div className="px-8">
         <div className="mb-6 flex items-center justify-between">
-          <h1 className="smoothing-black text-4xl font-bold">
-            Referral Program
-          </h1>
+          <h1 className="smoothing-black text-4xl font-bold">Referral Program</h1>
           <button
             onClick={toggleActive}
             className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold transition-colors ${
@@ -246,25 +225,16 @@ export default function AdminReferrals({
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                Referrer Raffle Entries
-              </label>
+              <label className="mb-1 block text-sm font-bold">Referrer Raffle Entries</label>
               <input
                 type="number"
                 value={form.referrer_raffle_entries}
-                onChange={(e) =>
-                  updateField(
-                    "referrer_raffle_entries",
-                    parseInt(e.target.value),
-                  )
-                }
+                onChange={(e) => updateField("referrer_raffle_entries", parseInt(e.target.value))}
                 className="w-full rounded-lg border px-3 py-2"
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                Raffle Title
-              </label>
+              <label className="mb-1 block text-sm font-bold">Raffle Title</label>
               <input
                 type="text"
                 value={form.raffle_title}
@@ -273,69 +243,49 @@ export default function AdminReferrals({
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                Raffle Image URL
-              </label>
+              <label className="mb-1 block text-sm font-bold">Raffle Image URL</label>
               <input
                 type="text"
                 value={form.raffle_image_url}
-                onChange={(e) =>
-                  updateField("raffle_image_url", e.target.value)
-                }
+                onChange={(e) => updateField("raffle_image_url", e.target.value)}
                 className="w-full rounded-lg border px-3 py-2"
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                Homepage Alert Title
-              </label>
+              <label className="mb-1 block text-sm font-bold">Homepage Alert Title</label>
               <input
                 type="text"
                 value={form.homepage_alert_title}
-                onChange={(e) =>
-                  updateField("homepage_alert_title", e.target.value)
-                }
+                onChange={(e) => updateField("homepage_alert_title", e.target.value)}
                 className="w-full rounded-lg border px-3 py-2"
               />
             </div>
           </div>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                Raffle Description
-              </label>
+              <label className="mb-1 block text-sm font-bold">Raffle Description</label>
               <textarea
                 value={form.raffle_description}
-                onChange={(e) =>
-                  updateField("raffle_description", e.target.value)
-                }
+                onChange={(e) => updateField("raffle_description", e.target.value)}
                 rows={3}
                 className="w-full rounded-lg border px-3 py-2"
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                Homepage Alert Description
-              </label>
+              <label className="mb-1 block text-sm font-bold">Homepage Alert Description</label>
               <textarea
                 value={form.homepage_alert_description}
-                onChange={(e) =>
-                  updateField("homepage_alert_description", e.target.value)
-                }
+                onChange={(e) => updateField("homepage_alert_description", e.target.value)}
                 rows={3}
                 className="w-full rounded-lg border px-3 py-2"
               />
             </div>
           </div>
           <div className="mt-4">
-            <label className="mb-1 block text-sm font-bold">
-              Invite Page Description
-            </label>
+            <label className="mb-1 block text-sm font-bold">Invite Page Description</label>
             <textarea
               value={form.invite_page_description}
-              onChange={(e) =>
-                updateField("invite_page_description", e.target.value)
-              }
+              onChange={(e) => updateField("invite_page_description", e.target.value)}
               rows={3}
               className="w-full rounded-lg border px-3 py-2"
             />
@@ -344,9 +294,7 @@ export default function AdminReferrals({
           <h3 className="mt-6 mb-2 text-lg font-bold">Referred User Reward</h3>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                Free Item for Referred Users
-              </label>
+              <label className="mb-1 block text-sm font-bold">Free Item for Referred Users</label>
               <select
                 value={form.referred_item_id}
                 onChange={(e) =>
@@ -366,15 +314,11 @@ export default function AdminReferrals({
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-sm font-bold">
-                OG Description Template
-              </label>
+              <label className="mb-1 block text-sm font-bold">OG Description Template</label>
               <input
                 type="text"
                 value={form.og_description_template}
-                onChange={(e) =>
-                  updateField("og_description_template", e.target.value)
-                }
+                onChange={(e) => updateField("og_description_template", e.target.value)}
                 className="w-full rounded-lg border px-3 py-2"
                 placeholder="<USER> invited you to Hack Club: The Game!"
               />
@@ -407,10 +351,7 @@ export default function AdminReferrals({
             <tbody>
               {leaderboard.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={4}
-                    className="px-3 py-6 text-center text-gray-400"
-                  >
+                  <td colSpan={4} className="px-3 py-6 text-center text-gray-400">
                     No referrals yet
                   </td>
                 </tr>
@@ -421,11 +362,7 @@ export default function AdminReferrals({
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-2">
                         {entry.avatar ? (
-                          <img
-                            src={entry.avatar}
-                            alt=""
-                            className="h-6 w-6 rounded-full"
-                          />
+                          <img src={entry.avatar} alt="" className="h-6 w-6 rounded-full" />
                         ) : (
                           <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-200 text-xs font-bold">
                             {entry.username?.charAt(0) || "?"}
@@ -434,12 +371,8 @@ export default function AdminReferrals({
                         <span>{entry.username || "Anonymous"}</span>
                       </div>
                     </td>
-                    <td className="px-3 py-2 text-right">
-                      {entry.referral_count}
-                    </td>
-                    <td className="px-3 py-2 text-right font-bold">
-                      {entry.verified_count}
-                    </td>
+                    <td className="px-3 py-2 text-right">{entry.referral_count}</td>
+                    <td className="px-3 py-2 text-right font-bold">{entry.verified_count}</td>
                   </tr>
                 ))
               )}

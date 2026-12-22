@@ -26,9 +26,7 @@ export default function Items({ items, categories }: Props) {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [percentage, setPercentage] = useState<number>(0);
   const [bulkCategory, setBulkCategory] = useState<string>("");
-  const [revertPreview, setRevertPreview] = useState<
-    PriceRevertPreviewItem[] | null
-  >(null);
+  const [revertPreview, setRevertPreview] = useState<PriceRevertPreviewItem[] | null>(null);
   const [revertSelected, setRevertSelected] = useState<Set<number>>(new Set());
   const [previewLoading, setPreviewLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -50,10 +48,7 @@ export default function Items({ items, categories }: Props) {
       headerCheckboxSelection: true,
       width: 90,
       cellRenderer: (field: any) => (
-        <a
-          className="text-blue-500 underline"
-          href={`/shop/${field.value}/edit`}
-        >
+        <a className="text-blue-500 underline" href={`/shop/${field.value}/edit`}>
           {field.value}
         </a>
       ),
@@ -66,11 +61,7 @@ export default function Items({ items, categories }: Props) {
       filter: false,
       cellRenderer: (params: any) =>
         params.value ? (
-          <img
-            src={params.value}
-            alt=""
-            className="h-10 w-10 rounded object-cover"
-          />
+          <img src={params.value} alt="" className="h-10 w-10 rounded object-cover" />
         ) : (
           <div className="flex h-10 w-10 items-center justify-center rounded bg-gray-100 text-xs text-gray-400">
             --
@@ -131,7 +122,8 @@ export default function Items({ items, categories }: Props) {
   const toggleRevertItem = (id: number) => {
     setRevertSelected((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   };
@@ -282,9 +274,7 @@ export default function Items({ items, categories }: Props) {
                         <th className="px-3 py-2 text-left">
                           <input
                             type="checkbox"
-                            checked={
-                              revertSelected.size === revertPreview.length
-                            }
+                            checked={revertSelected.size === revertPreview.length}
                             ref={(el) => {
                               if (el)
                                 el.indeterminate =
@@ -360,8 +350,8 @@ export default function Items({ items, categories }: Props) {
             </h2>
             <p className="mb-4 text-sm text-gray-500">
               Sets a discounted price for golden ticket holders on{" "}
-              <span className="font-semibold">all {items.length} items</span>.
-              Prices are rounded up. Set to 0% to clear all golden prices.
+              <span className="font-semibold">all {items.length} items</span>. Prices are rounded
+              up. Set to 0% to clear all golden prices.
             </p>
             <label className="mb-1 block text-sm font-semibold text-gray-700">
               Discount off regular price
@@ -373,9 +363,7 @@ export default function Items({ items, categories }: Props) {
                 max={100}
                 value={goldenDiscount}
                 onChange={(e) =>
-                  setGoldenDiscount(
-                    Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)),
-                  )
+                  setGoldenDiscount(Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)))
                 }
                 className="w-28 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
               />
@@ -392,9 +380,7 @@ export default function Items({ items, categories }: Props) {
                 onClick={applyGoldenPrices}
                 className="cursor-pointer rounded-lg bg-[#bb8a00] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#9a7200]"
               >
-                {goldenDiscount === 0
-                  ? "Clear golden prices"
-                  : `Apply ${goldenDiscount}% discount`}
+                {goldenDiscount === 0 ? "Clear golden prices" : `Apply ${goldenDiscount}% discount`}
               </button>
             </div>
           </div>

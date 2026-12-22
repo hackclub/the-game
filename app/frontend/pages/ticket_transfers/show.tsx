@@ -26,10 +26,7 @@ export default function ShowTransfer({ transfer, from_user, to_user }: Props) {
       <PageHeading eyebrow="Transfers" title={`Transfer #${transfer.id}`} />
 
       <p className="px-4 py-5 text-xl md:px-16">
-        <a
-          className="text-blue-500 underline"
-          href={`/admin/users/${from_user.id}`}
-        >
+        <a className="text-blue-500 underline" href={`/admin/users/${from_user.id}`}>
           {from_user.username}
         </a>{" "}
         has requested to transfer{" "}
@@ -37,10 +34,7 @@ export default function ShowTransfer({ transfer, from_user, to_user }: Props) {
           {transfer.amount} ticket{transfer.amount != 1 && "s"}
         </span>{" "}
         to{" "}
-        <a
-          className="text-blue-500 underline"
-          href={`/admin/users/${to_user.id}`}
-        >
+        <a className="text-blue-500 underline" href={`/admin/users/${to_user.id}`}>
           {to_user.username}
         </a>
       </p>
@@ -92,14 +86,14 @@ export default function ShowTransfer({ transfer, from_user, to_user }: Props) {
             <h3 className="text-2xl font-bold">Mark Progress</h3>
             {from_user.balance < 0 && (
               <p className="my-2 rounded-md border-2 border-yellow-400 bg-yellow-200 p-4 font-bold">
-                WARNING: THE SENDING USER ({from_user.username}) HAS A NEGATIVE
-                BALANCE. AN APPROVAL WAS PROBABLY UNDONE.
+                WARNING: THE SENDING USER ({from_user.username}) HAS A NEGATIVE BALANCE. AN APPROVAL
+                WAS PROBABLY UNDONE.
               </p>
             )}
             {to_user.balance < 0 && (
               <p className="my-2 rounded-md border-2 border-yellow-400 bg-yellow-200 p-4 font-bold">
-                WARNING: THE RECEIVING USER ({to_user.username}) HAS A NEGATIVE
-                BALANCE. AN APPROVAL WAS PROBABLY UNDONE.
+                WARNING: THE RECEIVING USER ({to_user.username}) HAS A NEGATIVE BALANCE. AN APPROVAL
+                WAS PROBABLY UNDONE.
               </p>
             )}
             <div className="flex gap-2">

@@ -16,10 +16,7 @@ export default function DisplayProject({ project }: Props) {
 
   return (
     <Layout>
-      <PageHeading
-        eyebrow="Projects"
-        title={project.title ?? "Untitled Project"}
-      />
+      <PageHeading eyebrow="Projects" title={project.title ?? "Untitled Project"} />
 
       <div className="px-4 md:px-16">
         <div className="mt-4 flex items-center justify-between gap-3">
@@ -35,9 +32,7 @@ export default function DisplayProject({ project }: Props) {
           )}
           <div className="flex items-center gap-1.5">
             <img src={clockIcon} alt="Clock" className="h-5 w-5" />
-            <span className="text-lg">
-              {formatTime(project.approved_seconds)}
-            </span>
+            <span className="text-lg">{formatTime(project.approved_seconds)}</span>
           </div>
         </div>
 
@@ -52,14 +47,10 @@ export default function DisplayProject({ project }: Props) {
             </div>
           )}
 
-          <div
-            className={`flex flex-col ${project.screenshot ? "md:w-1/2" : "w-full"}`}
-          >
+          <div className={`flex flex-col ${project.screenshot ? "md:w-1/2" : "w-full"}`}>
             <div className="flex flex-1 items-center justify-center">
               {project.desc && (
-                <p className="text-center text-lg whitespace-pre-wrap">
-                  {project.desc}
-                </p>
+                <p className="text-center text-lg whitespace-pre-wrap">{project.desc}</p>
               )}
             </div>
 

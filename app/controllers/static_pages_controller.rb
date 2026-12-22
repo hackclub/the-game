@@ -37,7 +37,7 @@ class StaticPagesController < ApplicationController
 
     featured_projects = Project.high_quality.order(created_at: :desc).limit(20)
 
-    render inertia: { signed_in: user_logged_in?, referrer_name: referrer_name, featured_projects: featured_projects.map { |p| p.display_hash.merge(username: p.user&.username, high_quality: nil) } }
+    render inertia: { signed_in: user_logged_in?, referrer_name: referrer_name, featured_projects: featured_projects.map { |p| p.display_hash.merge("username" => p.user&.username, "high_quality" => nil) } }
   end
 
   def create_rsvp

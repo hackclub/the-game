@@ -42,9 +42,7 @@ export default function UserDisplayPage({
 
       <div className="mt-8 pl-8">
         {projects.length === 0 ? (
-          <p className="smoothing-gray text-xl text-gray-600">
-            No projects yet, check back later!
-          </p>
+          <p className="smoothing-gray text-xl text-gray-600">No projects yet, check back later!</p>
         ) : (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (

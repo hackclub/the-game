@@ -1,14 +1,10 @@
 import { useForm } from "@inertiajs/react";
-import type { Announcement } from "@/interfaces/announcement";
+import type { DbAnnouncement } from "@/interfaces/announcement";
 
-export default function AnnouncementForm({
-  announcement,
-}: {
-  announcement?: Announcement;
-}) {
+export default function AnnouncementForm({ announcement }: { announcement?: DbAnnouncement }) {
   const { data, setData, post, patch } = useForm({
-    title: announcement?.title,
-    content: announcement?.content,
+    title: announcement?.title ?? "",
+    content: announcement?.content ?? "",
   });
 
   function handleSubmit(e: React.FormEvent) {

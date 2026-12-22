@@ -22,13 +22,7 @@ function renderWithLinks(text: string) {
     if (!match) return part;
     const [, label, url] = match;
     return (
-      <a
-        key={i}
-        href={url}
-        className="underline"
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a key={i} href={url} className="underline" target="_blank" rel="noreferrer">
         {label}
       </a>
     );
@@ -51,16 +45,9 @@ function SidebarLink({
   const active = url.startsWith(link);
 
   return (
-    <Link
-      key={link}
-      href={link}
-      className="group group relative z-10 flex items-center"
-    >
+    <Link key={link} href={link} className="group group relative z-10 flex items-center">
       <div
-        className={clsx(
-          "flex items-center transition-all",
-          active ? "pr-4" : "gap-[29px] px-3",
-        )}
+        className={clsx("flex items-center transition-all", active ? "pr-4" : "gap-[29px] px-3")}
       >
         <div
           className={clsx(
@@ -98,8 +85,7 @@ function SidebarLink({
               "transition-all",
               "text-4xl font-bold tracking-[-0.02em] transition-transform hover:scale-105",
               active && "smoothing-black mb-2 text-black",
-              !active &&
-                "smoothing-white text-white group-hover:text-[#fecb0d]",
+              !active && "smoothing-white text-white group-hover:text-[#fecb0d]",
             )}
           >
             {name}
@@ -124,12 +110,7 @@ export default function Sidebar() {
           aria-label="Toggle navigation"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <svg
-            className="h-6 w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -168,9 +149,7 @@ export default function Sidebar() {
             />
             <SidebarLink link="/explore" name="Gallery" icon={compassIcon} />
             <SidebarLink link="/shop" name="Shop" icon={shopIcon} />
-            {(props.user.is_admin ||
-              props.user.is_reviewer ||
-              props.user.is_fulfiller) && (
+            {(props.user.is_admin || props.user.is_reviewer || props.user.is_fulfiller) && (
               <SidebarLink link="/review" name="Review" icon={reviewIcon} />
             )}
             {(props.user.is_admin || props.user.is_fulfiller) && (
@@ -187,9 +166,7 @@ export default function Sidebar() {
               <h1 className="smoothing-black text-2xl font-bold">
                 {key === "alert" ? "Oops..." : "Nice!"}
               </h1>
-              <p className="smoothing-black">
-                {renderWithLinks(message as string)}
-              </p>
+              <p className="smoothing-black">{renderWithLinks(message as string)}</p>
             </div>
           ))}
 
@@ -219,11 +196,7 @@ export default function Sidebar() {
               <div className="flex items-center gap-3">
                 <div className="h-[45px] w-[45px] shrink-0 overflow-hidden rounded-full bg-white">
                   {props.user.avatar ? (
-                    <img
-                      src={props.user.avatar}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
+                    <img src={props.user.avatar} alt="" className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-lg font-bold text-black">
                       {props.user?.username?.charAt(0) || "?"}

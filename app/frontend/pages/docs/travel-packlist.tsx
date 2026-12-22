@@ -21,10 +21,7 @@ export default function TravelPacklistPage() {
           </h2>
           <ul className="smoothing-black list-disc space-y-1 pl-6 text-lg text-black/80">
             <li>ID and/or passport</li>
-            <li>
-              Medication (if needed, make sure to put that info on attend if you
-              need it!)
-            </li>
+            <li>Medication (if needed, make sure to put that info on attend if you need it!)</li>
             <li>
               Clothes for 3 days
               <ul className="list-[circle] space-y-1 pl-6">
@@ -33,10 +30,7 @@ export default function TravelPacklistPage() {
                 <li>Raincoat + umbrella</li>
               </ul>
             </li>
-            <li>
-              Toiletries (Toothbrush, Toothpaste, Crocs, Shampoo, body wash,
-              etc.)
-            </li>
+            <li>Toiletries (Toothbrush, Toothpaste, Crocs, Shampoo, body wash, etc.)</li>
             <li>Deodorant</li>
             <li>Reusable water bottle</li>
             <li>Extra money for memorabilia!</li>
@@ -46,10 +40,7 @@ export default function TravelPacklistPage() {
                 <li>A power bank in case anything dies</li>
               </ul>
             </li>
-            <li>
-              Travel adapters (if you&apos;re not from the US and have a non-US
-              charger)
-            </li>
+            <li>Travel adapters (if you&apos;re not from the US and have a non-US charger)</li>
           </ul>
 
           <p className="smoothing-black mt-8 text-lg text-black/80">

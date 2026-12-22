@@ -3,21 +3,13 @@ import { Item } from "@/interfaces/item";
 import { usePage } from "@inertiajs/react";
 import { categoryBadgeClass } from "@/utils/categoryColor";
 
-export default function OrderCard({
-  order,
-}: {
-  order: Order & { item: Item };
-}) {
+export default function OrderCard({ order }: { order: Order & { item: Item } }) {
   const { props } = usePage();
 
   const content = (
     <>
       {order.item.image && (
-        <img
-          src={order.item.image}
-          alt={order.item.name}
-          className="h-16 w-16 object-contain"
-        />
+        <img src={order.item.image} alt={order.item.name} className="h-16 w-16 object-contain" />
       )}
       <div className="flex flex-1 items-center justify-between">
         <div>
@@ -44,8 +36,7 @@ export default function OrderCard({
               pending: "bg-yellow-100 text-yellow-800",
               fulfilled: "bg-green-100 text-green-800",
               cancelled: "bg-red-100 text-red-800",
-            }[order.deleted_at ? "cancelled" : order.aasm_state] ??
-            "bg-gray-100 text-gray-800"
+            }[order.deleted_at ? "cancelled" : order.aasm_state] ?? "bg-gray-100 text-gray-800"
           }`}
         >
           {order.deleted_at ? "cancelled" : order.aasm_state}

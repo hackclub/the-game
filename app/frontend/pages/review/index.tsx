@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import Layout from "@/layouts/layout";
 import type { Project } from "@/interfaces/project";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -29,9 +29,7 @@ export default function Review({
   const [search, setSearch] = useState("");
 
   const weekSorted = [...week_leaderboard].sort((a, b) => b.count - a.count);
-  const alltimeSorted = [...alltime_leaderboard].sort(
-    (a, b) => b.count - a.count,
-  );
+  const alltimeSorted = [...alltime_leaderboard].sort((a, b) => b.count - a.count);
 
   const filteredQueue = useMemo(() => {
     if (!search.trim()) return all_queued;
@@ -47,9 +45,7 @@ export default function Review({
     <Layout>
       <div className="px-8">
         <div className="mb-4 flex flex-col gap-1">
-          <h1 className="smoothing-black text-4xl font-bold">
-            Reviewer Dashboard
-          </h1>
+          <h1 className="smoothing-black text-4xl font-bold">Reviewer Dashboard</h1>
           <p className="text-gray-500 italic">not quite absolute power...</p>
         </div>
 
@@ -57,11 +53,7 @@ export default function Review({
           <h2 className="mb-2 text-3xl font-semibold">Next up to review!</h2>
           <div className="grid grid-cols-3 gap-5">
             {queue.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                link={`/review/${project.id}`}
-              />
+              <ProjectCard key={project.id} project={project} link={`/review/${project.id}`} />
             ))}
           </div>
         </div>
@@ -131,13 +123,8 @@ export default function Review({
               <tbody className="bg-white">
                 {filteredQueue.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={8}
-                      className="py-8 text-center text-gray-400 italic"
-                    >
-                      {search.trim()
-                        ? "No projects match your search."
-                        : "The queue is empty!"}
+                    <td colSpan={8} className="py-8 text-center text-gray-400 italic">
+                      {search.trim() ? "No projects match your search." : "The queue is empty!"}
                     </td>
                   </tr>
                 ) : (
@@ -147,18 +134,12 @@ export default function Review({
                       className="border-b border-gray-100 transition-colors hover:bg-[#fecb0d]/10"
                     >
                       <td className="py-0 pr-3 pl-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-400"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-400">
                           {index + 1}
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2">
                           {project.screenshot ? (
                             <img
                               src={project.screenshot}
@@ -181,44 +162,29 @@ export default function Review({
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-600"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-600">
                           {project.username}
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-500"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-500">
                           {new Date(project.submitted_at!).toLocaleDateString()}
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-500"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-500">
                           {formatTime(project.reported_seconds)}
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-500"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-500">
                           {project.real_approved_seconds > 0
                             ? formatTime(project.real_approved_seconds)
                             : "\u2014"}
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-500"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-500">
                           {project.ticket_count}
                         </Link>
                       </td>
@@ -234,9 +200,7 @@ export default function Review({
           <div className="py-5">
             <div className="mb-3 flex flex-col gap-1">
               <div className="flex items-baseline gap-4">
-                <h2 className="text-3xl font-semibold">
-                  Pending HQ Authorization
-                </h2>
+                <h2 className="text-3xl font-semibold">Pending HQ Authorization</h2>
                 <span className="text-gray-500">
                   {hq_queue_count} project{hq_queue_count !== 1 && "s"}
                 </span>
@@ -276,10 +240,7 @@ export default function Review({
                       className="border-b border-gray-100 transition-colors hover:bg-[#fecb0d]/10"
                     >
                       <td className="py-0 pr-3 pl-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-400"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-400">
                           {index + 1}
                         </Link>
                       </td>
@@ -292,26 +253,17 @@ export default function Review({
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-600"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-600">
                           {project.username}
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-500"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-500">
                           {new Date(project.submitted_at!).toLocaleDateString()}
                         </Link>
                       </td>
                       <td className="py-0 pr-3">
-                        <Link
-                          href={`/review/${project.id}`}
-                          className="block py-2 text-gray-500"
-                        >
+                        <Link href={`/review/${project.id}`} className="block py-2 text-gray-500">
                           {formatTime(project.reported_seconds)}
                         </Link>
                       </td>
@@ -326,9 +278,7 @@ export default function Review({
         <div className="py-5">
           <div className="mb-4 flex flex-col gap-1">
             <h2 className="text-3xl font-semibold">Leaderboard</h2>
-            <p className="text-gray-500 italic">
-              Number of reviews in the past week
-            </p>
+            <p className="text-gray-500 italic">Number of reviews in the past week</p>
           </div>
 
           <div className="flex w-full gap-3">

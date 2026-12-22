@@ -6,7 +6,7 @@ class AirpplicationRecord < AirctiveRecord::Base
   end
 
   def self.airtable_optional_env?
-    Rails.env.development? || Rails.env.test?
+    Rails.env.development? || Rails.env.test? || ENV["DRY_RUN"].present?
   end
 
   def self.airtable_available?

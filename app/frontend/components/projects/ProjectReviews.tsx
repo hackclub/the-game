@@ -32,30 +32,22 @@ export default function ProjectReviews({
     })),
   ];
   timeline.sort((a, b) => {
-    const aDate = new Date(
-      "review" in a ? a.review.created_at : a.ship.date,
-    ).valueOf();
-    const bDate = new Date(
-      "review" in b ? b.review.created_at : b.ship.date,
-    ).valueOf();
+    const aDate = new Date("review" in a ? a.review.created_at : a.ship.date).valueOf();
+    const bDate = new Date("review" in b ? b.review.created_at : b.ship.date).valueOf();
 
     return aDate - bDate;
   });
 
   return (
     <div className="mt-8 flex w-full flex-col px-16 text-lg">
-      <h2 className="smoothing-black mb-2 text-3xl font-bold tracking-[-0.02em]">
-        Reviews
-      </h2>
+      <h2 className="smoothing-black mb-2 text-3xl font-bold tracking-[-0.02em]">Reviews</h2>
       {project.aasm_state === "pending" ? (
         <p className="text-xl">Ship your project so that we can review it!</p>
       ) : (
         <>
           <div className="flex flex-col gap-5">
             {project.reviews.length == 0 && !project.pending_approval ? (
-              <p className="text-xl">
-                We haven't reviewed your project yet - give us some time!
-              </p>
+              <p className="text-xl">We haven't reviewed your project yet - give us some time!</p>
             ) : (
               timeline.map((item, index) => {
                 if ("ship" in item) {
@@ -70,9 +62,7 @@ export default function ProjectReviews({
                       />
                       <div className="flex flex-col gap-1">
                         <p className="leading-0.5">
-                          <span className="font-bold">
-                            {project.user.username}
-                          </span>{" "}
+                          <span className="font-bold">{project.user.username}</span>{" "}
                           <span className="italic">shipped</span>
                           <span className="text-sm">
                             <br></br>on {new Date(ship.date).toLocaleString()}
@@ -80,13 +70,10 @@ export default function ProjectReviews({
                         </p>
                         <p className="max-w-sm wrap-break-word">
                           {Object.entries(ship.diff).map((entry) => (
-                            <p className="leading-tight">
-                              <span className="text-base font-bold">
-                                {humanize(entry[0])}
-                              </span>
-                              <br />{" "}
-                              {entry[1][0] ? `"${entry[1][0]}"` : "empty"} -&gt;
-                              "{entry[1][1]}"
+                            <p key={entry[0]} className="leading-tight">
+                              <span className="text-base font-bold">{humanize(entry[0])}</span>
+                              <br /> {entry[1][0] ? `"${entry[1][0]}"` : "empty"} -&gt; "
+                              {entry[1][1]}"
                             </p>
                           ))}
                         </p>
@@ -103,10 +90,7 @@ export default function ProjectReviews({
                     : `/projects/${project.id}/reviews/${review.id}/edit`;
 
                   return (
-                    <div
-                      className="flex gap-3"
-                      key={`${isPending ? "pending-" : ""}${review.id}`}
-                    >
+                    <div className="flex gap-3" key={`${isPending ? "pending-" : ""}${review.id}`}>
                       <img
                         src={review.author.avatar}
                         alt={`Avatar of ${review.author.username}`}
@@ -114,9 +98,7 @@ export default function ProjectReviews({
                       />
                       <div className="flex flex-col gap-1">
                         <p className="leading-0.5">
-                          <span className="font-bold">
-                            {review.author.username}
-                          </span>{" "}
+                          <span className="font-bold">{review.author.username}</span>{" "}
                           <span className="italic">
                             {review.review_type === "approval"
                               ? "approved"
@@ -132,13 +114,10 @@ export default function ProjectReviews({
                             </span>
                           )}
                           <span className="text-sm">
-                            <br></br>on{" "}
-                            {new Date(review.created_at).toLocaleString()}
+                            <br></br>on {new Date(review.created_at).toLocaleString()}
                           </span>
                         </p>
-                        <p className="max-w-sm wrap-break-word">
-                          {review.content}
-                        </p>
+                        <p className="max-w-sm wrap-break-word">{review.content}</p>
                         {review.admin_content && (
                           <p className="rounded-md border-2 border-dashed border-orange-600 bg-orange-200 p-3">
                             {review.admin_content}
@@ -148,10 +127,7 @@ export default function ProjectReviews({
                           props.user.is_fulfiller ||
                           props.user.is_admin) && (
                           <div className="flex gap-3">
-                            <Link
-                              href={editHref}
-                              className="text-blue-500 underline"
-                            >
+                            <Link href={editHref} className="text-blue-500 underline">
                               Edit
                             </Link>
                             {props.user.is_admin && isPending && (
@@ -182,9 +158,7 @@ export default function ProjectReviews({
                                   className="cursor-pointer text-red-500 underline"
                                   method="delete"
                                 >
-                                  {review.review_type === "comment"
-                                    ? "Delete"
-                                    : "Undo"}
+                                  {review.review_type === "comment" ? "Delete" : "Undo"}
                                 </Link>
                               )}
                           </div>
@@ -197,9 +171,7 @@ export default function ProjectReviews({
             )}
           </div>
 
-          {(props.user.is_reviewer ||
-            props.user.is_fulfiller ||
-            props.user.is_admin) &&
+          {(props.user.is_reviewer || props.user.is_fulfiller || props.user.is_admin) &&
             (project.pending_hq ? (
               <p className="mt-6 rounded-md border-2 border-dashed border-yellow-600 bg-yellow-100 p-3 text-base text-yellow-800">
                 {props.user.is_admin

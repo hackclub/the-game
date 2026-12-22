@@ -78,9 +78,7 @@ export default function UserPage() {
 
   return (
     <Layout>
-      <PageHeading
-        title={props.custom ? props.page_user.username : "Settings"}
-      />
+      <PageHeading title={props.custom ? props.page_user.username : "Settings"} />
 
       {props.custom && (
         <div className="px-8 pt-4">
@@ -186,17 +184,13 @@ export default function UserPage() {
             {props.page_user.account_id && missingFields.length == 0 ? (
               <span className="text-green-600">Linked</span>
             ) : props.custom ? (
-              <span>
-                {props.page_user.account_id ? "Missing fields" : "Unlinked"}
-              </span>
+              <span>{props.page_user.account_id ? "Missing fields" : "Unlinked"}</span>
             ) : (
               <a
                 className={`${props.page_user.account_id ? "text-yellow-600" : "text-red-500"} underline`}
                 href="/auth/hca"
               >
-                {props.page_user.account_id
-                  ? "Reauthenticate"
-                  : "Click here to link"}
+                {props.page_user.account_id ? "Reauthenticate" : "Click here to link"}
               </a>
             )}
           </p>
@@ -222,29 +216,25 @@ export default function UserPage() {
             )}
 
             {props.orders.map((order) => (
-              <OrderCard order={order} />
+              <OrderCard key={order.id} order={order} />
             ))}
           </div>
 
           <div>
-            {(props.page_user.ticket_adjustments.length > 0 ||
-              props.user.is_admin) && (
+            {(props.page_user.ticket_adjustments.length > 0 || props.user.is_admin) && (
               <>
                 <p className="mb-2 text-2xl font-bold">Ticket adjustments</p>
               </>
             )}
             <div className="flex flex-col gap-3">
               {props.page_user.ticket_adjustments.map((adjustment) => (
-                <div className="flex max-w-md flex-col rounded-md border bg-white p-4 text-lg">
+                <div
+                  key={adjustment.id}
+                  className="flex max-w-md flex-col rounded-md border bg-white p-4 text-lg"
+                >
                   <div className="flex justify-between">
                     <p>
-                      <span
-                        className={
-                          adjustment.amount > 0
-                            ? "text-green-500"
-                            : "text-red-500"
-                        }
-                      >
+                      <span className={adjustment.amount > 0 ? "text-green-500" : "text-red-500"}>
                         {adjustment.amount > 0 && "+"}
                         {adjustment.amount}
                       </span>{" "}
@@ -262,16 +252,12 @@ export default function UserPage() {
                   </div>
                   <p>{adjustment.reason}</p>
                   {adjustment.created_by && (
-                    <p className="text-sm text-gray-500">
-                      By {adjustment.created_by.username}
-                    </p>
+                    <p className="text-sm text-gray-500">By {adjustment.created_by.username}</p>
                   )}
                 </div>
               ))}
             </div>
-            {props.user.is_admin && (
-              <AdjustmentForm user_id={props.page_user.id} />
-            )}
+            {props.user.is_admin && <AdjustmentForm user_id={props.page_user.id} />}
           </div>
 
           <div>
@@ -285,15 +271,16 @@ export default function UserPage() {
                   (t) => t.aasm_state === "approved",
                 ),
               ].map((transfer) => (
-                <div className="flex max-w-md flex-col rounded-md border bg-white p-4 text-lg">
+                <div
+                  key={transfer.id}
+                  className="flex max-w-md flex-col rounded-md border bg-white p-4 text-lg"
+                >
                   <div className="flex justify-between">
                     <p>
                       <strong>{transfer.from_user_name}</strong>{" "}
-                      {transfer.aasm_state === "pending"
-                        ? "requested to transfer"
-                        : "transferred"}{" "}
-                      {transfer.amount} ticket{transfer.amount === 1 ? "" : "s"}{" "}
-                      to <strong>{transfer.to_user_name}</strong> on{" "}
+                      {transfer.aasm_state === "pending" ? "requested to transfer" : "transferred"}{" "}
+                      {transfer.amount} ticket{transfer.amount === 1 ? "" : "s"} to{" "}
+                      <strong>{transfer.to_user_name}</strong> on{" "}
                       {new Date(transfer.created_at).toLocaleString()}
                       <br />
                       <span className="italic">{transfer.reason}</span>
@@ -322,15 +309,12 @@ export default function UserPage() {
               <p className="text-lg">Ship projects to start earning tickets!</p>
             )}
             {props.timeline.map((item) => (
-              <div className="rounded-md border bg-white p-4">
+              <div key={`${item.date}-${item.name}`} className="rounded-md border bg-white p-4">
                 <p>
                   {new Date(item.date).toLocaleString()}{" "}
                   {item.link && (
                     <a href={item.link}>
-                      <img
-                        className="inline h-5 w-5 pl-1 align-middle"
-                        src={inviteIcon}
-                      />
+                      <img className="inline h-5 w-5 pl-1 align-middle" src={inviteIcon} />
                     </a>
                   )}
                 </p>

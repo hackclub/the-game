@@ -23,10 +23,7 @@ export default function TransferForm({ user_id }: { user_id: number }) {
   return (
     <div>
       <p className="text-xl font-bold">New transfer</p>
-      <form
-        onSubmit={handleSubmit}
-        className="flex max-w-sm flex-col gap-2 text-lg"
-      >
+      <form onSubmit={handleSubmit} className="flex max-w-sm flex-col gap-2 text-lg">
         <div className="flex flex-col">
           <label>
             User Slack ID (ping them in{" "}

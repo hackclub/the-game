@@ -35,9 +35,7 @@ export default function Home() {
     if (goldenTicketProjects.length <= ROTATION_SIZE) return;
 
     const interval = setInterval(() => {
-      setRotationStart(
-        (start) => (start + ROTATION_SIZE) % goldenTicketProjects.length,
-      );
+      setRotationStart((start) => (start + ROTATION_SIZE) % goldenTicketProjects.length);
     }, ROTATION_INTERVAL_MS);
 
     return () => clearInterval(interval);
@@ -45,8 +43,7 @@ export default function Home() {
 
   const visibleGoldenTicketProjects = Array.from(
     { length: Math.min(ROTATION_SIZE, goldenTicketProjects.length) },
-    (_, i) =>
-      goldenTicketProjects[(rotationStart + i) % goldenTicketProjects.length],
+    (_, i) => goldenTicketProjects[(rotationStart + i) % goldenTicketProjects.length],
   );
 
   if (!props.user?.onboarding_completed && !props.user?.hackatime_id) {
@@ -68,8 +65,7 @@ export default function Home() {
           </div>
 
           <p className="smoothing-black text-2xl tracking-[-0.01em]">
-            The game is over, and our online portion is now over! Thanks so
-            much for paticipating :)
+            The game is over, and our online portion is now over! Thanks so much for paticipating :)
           </p>
         </div>
 
@@ -80,12 +76,7 @@ export default function Home() {
             </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {visibleGoldenTicketProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  newTab
-                  variant="homepage"
-                />
+                <ProjectCard key={project.id} project={project} newTab variant="homepage" />
               ))}
             </div>
           </div>

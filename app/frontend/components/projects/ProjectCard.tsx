@@ -41,9 +41,7 @@ export default function ProjectCard({
           {project.unread_notification_count != 1 && "s"}
         </p>
       )}
-      <div
-        className={`flex-1 rounded-br-2xl rounded-bl-2xl border-2 border-black bg-white p-6`}
-      >
+      <div className={`flex-1 rounded-br-2xl rounded-bl-2xl border-2 border-black bg-white p-6`}>
         <div className="flex items-start justify-between gap-2">
           <h2 className="smoothing-black min-w-0 text-4xl font-bold tracking-[-0.03em] wrap-anywhere">
             {project.title}
@@ -56,9 +54,7 @@ export default function ProjectCard({
           </div>
         </div>
         {project.username && (
-          <p className="smoothing-gray text-xl text-gray-600">
-            by {project.username}
-          </p>
+          <p className="smoothing-gray text-xl text-gray-600">by {project.username}</p>
         )}
         {project.desc && (
           <p className="smoothing-black mt-2 max-h-14 overflow-hidden text-xl tracking-[-0.02em] wrap-break-word text-ellipsis">

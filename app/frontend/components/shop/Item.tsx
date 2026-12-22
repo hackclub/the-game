@@ -20,9 +20,7 @@ export default function Item({
   const [quantity, setQuantity] = useState(1);
   const [showConfirm, setShowConfirm] = useState(false);
   const goldenPriced =
-    props.user.wizard &&
-    item.golden_price != null &&
-    item.golden_price < item.price;
+    props.user.wizard && item.golden_price != null && item.golden_price < item.price;
   const unitPrice = goldenPriced ? (item.golden_price as number) : item.price;
   const totalCost = unitPrice * quantity;
   const canAfford = props.user.balance >= totalCost;
@@ -79,11 +77,7 @@ export default function Item({
             <button
               type="button"
               onClick={() =>
-                router.post(
-                  "/admin/goals",
-                  { item_id: item.id },
-                  { preserveScroll: true },
-                )
+                router.post("/admin/goals", { item_id: item.id }, { preserveScroll: true })
               }
               className="mb-3 cursor-pointer self-start rounded-full border-2 border-black bg-white px-3 py-1 text-sm font-bold text-black transition-colors hover:bg-[#fecb0d]"
             >
@@ -98,9 +92,7 @@ export default function Item({
           />
         )}
         <div className="flex items-start justify-between gap-6">
-          <h2 className="smoothing-black text-4xl font-bold tracking-[-0.03em]">
-            {item.name}
-          </h2>
+          <h2 className="smoothing-black text-4xl font-bold tracking-[-0.03em]">{item.name}</h2>
           <div className="flex items-center gap-1.5">
             <img src={ticketIcon} alt="Tickets" className="h-5 w-5" />
             {goldenPriced && (
@@ -116,9 +108,7 @@ export default function Item({
           </div>
         </div>
         {item.stock && <p className="text-lg">{item.stock_left} left!</p>}
-        <p className="smoothing-black mt-2 text-xl tracking-[-0.02em]">
-          {item.description}
-        </p>
+        <p className="smoothing-black mt-2 text-xl tracking-[-0.02em]">{item.description}</p>
         <div className="mt-auto">
           {alreadyPurchased ? (
             <p className="smoothing-black mt-4 block w-full bg-[#d9d9d9] px-5 py-3 text-center text-xl font-bold tracking-tight text-black/50">

@@ -17,9 +17,7 @@ export default function Step({
         ref={circleRef}
         className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-full bg-black lg:h-32 lg:w-32"
       >
-        <p className="text-4xl leading-none font-bold text-white lg:text-6xl">
-          {stepNumber}
-        </p>
+        <p className="text-4xl leading-none font-bold text-white lg:text-6xl">{stepNumber}</p>
       </div>
       <div className="flex flex-1 flex-col items-start gap-2 lg:gap-3">
         <div className="flex w-full flex-col items-start gap-2 text-black lg:gap-3">

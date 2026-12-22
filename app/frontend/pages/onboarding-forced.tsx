@@ -1,4 +1,4 @@
-import { Link, usePage } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import { Head } from "@inertiajs/react";
 import iconTransparent from "@/assets/icons/icon_transparent.svg";
 import arrowIcon from "@/assets/icons/arrow.svg";
@@ -54,10 +54,7 @@ function ProgressBar({ currentStep }: { currentStep: string }) {
                 : "upcoming";
 
         return (
-          <div
-            key={step.key}
-            className="relative z-10 flex flex-col items-center gap-2"
-          >
+          <div key={step.key} className="relative z-10 flex flex-col items-center gap-2">
             <ProgressCircle state={state} />
             <span
               className={`text-center text-2xl tracking-[-0.04em] ${state === "current" ? "font-bold" : ""}`}
@@ -72,8 +69,6 @@ function ProgressBar({ currentStep }: { currentStep: string }) {
 }
 
 export default function Onboarding() {
-  const { props } = usePage();
-
   return (
     <>
       <Head>
@@ -84,11 +79,7 @@ export default function Onboarding() {
 
         <div className="flex max-w-[1018px] flex-col items-center gap-[45px]">
           <div className="flex items-center gap-6">
-            <img
-              src={iconTransparent}
-              alt=""
-              className="h-[62px] w-auto invert"
-            />
+            <img src={iconTransparent} alt="" className="h-[62px] w-auto invert" />
             <h1 className="text-5xl tracking-[-0.06em]">
               Welcome to <span className="font-bold">Hack Club: The Game!</span>
             </h1>
@@ -96,16 +87,14 @@ export default function Onboarding() {
 
           <div className="text-center text-2xl leading-relaxed tracking-[-0.01em]">
             <p>
-              Your goal is to get 40 hours of work on{" "}
-              <span className="font-bold">any</span> kind of technical project.
-              After that's done, you'll receive an invite to the game!
+              Your goal is to get 40 hours of work on <span className="font-bold">any</span> kind of
+              technical project. After that's done, you'll receive an invite to the game!
             </p>
             <br />
             <p>
               In order to track these hours, you'll need to link{" "}
-              <span className="font-bold">Hackatime</span> to your Hack Club:
-              The Game account! It's our tool to track time in your favorite
-              code editors or for hardware projects.
+              <span className="font-bold">Hackatime</span> to your Hack Club: The Game account! It's
+              our tool to track time in your favorite code editors or for hardware projects.
             </p>
           </div>
 
@@ -113,11 +102,7 @@ export default function Onboarding() {
             href="/hackatime/link"
             className="group flex items-center justify-center gap-4 bg-black px-20 py-5 text-2xl font-bold tracking-[-0.01em] text-white transition-colors hover:bg-white hover:text-black"
           >
-            <img
-              src={arrowIcon}
-              alt=""
-              className="h-7 w-7 transition-all group-hover:invert"
-            />
+            <img src={arrowIcon} alt="" className="h-7 w-7 transition-all group-hover:invert" />
             Onwards to Hackatime!
           </Link>
         </div>

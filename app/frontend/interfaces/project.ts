@@ -45,7 +45,7 @@ export interface ProjectChange {
   };
 }
 
-export interface Diff {
+interface Diff {
   title: [string, string];
   desc: [string, string];
   repo_link: [string, string];

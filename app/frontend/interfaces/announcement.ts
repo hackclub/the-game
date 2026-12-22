@@ -1,7 +1,13 @@
-export interface AnnouncementImage {
+interface AnnouncementImage {
   url: string;
   width: number | null;
   height: number | null;
+}
+
+export interface DbAnnouncement {
+  id: number;
+  title: string;
+  content: string;
 }
 
 export interface Announcement {

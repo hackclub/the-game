@@ -10,20 +10,14 @@ function formatDate(timestamp: string) {
   });
 }
 
-export default function Announcements({
-  announcements,
-}: {
-  announcements: Announcement[];
-}) {
+export default function Announcements({ announcements }: { announcements: Announcement[] }) {
   if (announcements.length === 0) return null;
 
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex flex-col gap-2">
         <h2 className="text-5xl font-bold tracking-[-0.06em]">Announcements</h2>
-        <p className="text-2xl text-[#606060]">
-          Click on any of them to read the full thing!
-        </p>
+        <p className="text-2xl text-[#606060]">Click on any of them to read the full thing!</p>
       </div>
 
       <div className="flex flex-col gap-5">
@@ -77,9 +71,7 @@ export default function Announcements({
                           image.width && image.height
                             ? `${image.width} / ${image.height}`
                             : undefined,
-                        maxWidth: image.width
-                          ? `min(${image.width}px, 28rem)`
-                          : "28rem",
+                        maxWidth: image.width ? `min(${image.width}px, 28rem)` : "28rem",
                       }}
                       className="max-h-[28rem] w-full rounded-xl border-2 border-black object-contain"
                     />

@@ -1,6 +1,6 @@
 # Tracks the state of the (single, shared) unshipped-Hackatime CSV export as it
-# runs in the background, backed by Rails.cache so the Sidekiq worker and the
-# web process can see the same progress. Only the latest export is kept.
+# runs in the background, backed by Rails.cache so later requests can see its
+# progress. Only the latest export is kept.
 #
 # The generated CSV itself is stored as an ActiveStorage blob; we keep only its
 # signed id here and stream it back on download.

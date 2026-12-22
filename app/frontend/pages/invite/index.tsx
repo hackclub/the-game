@@ -51,7 +51,6 @@ interface Props {
 }
 
 export default function InvitePage({
-  referral_code,
   referral_link,
   referrals,
   leaderboard,
@@ -68,10 +67,7 @@ export default function InvitePage({
 
   return (
     <Layout>
-      <PageHeading
-        title="Invite Friends"
-        subtitle={program.invite_page_description}
-      />
+      <PageHeading title="Invite Friends" subtitle={program.invite_page_description} />
 
       <div className="flex flex-col gap-10 px-6 py-8 xl:px-24 xl:py-16">
         {/* Raffle Info */}
@@ -84,9 +80,7 @@ export default function InvitePage({
             />
           )}
           <div>
-            <h2 className="smoothing-black text-2xl font-bold">
-              {program.raffle_title}
-            </h2>
+            <h2 className="smoothing-black text-2xl font-bold">{program.raffle_title}</h2>
             <p className="smoothing-black mt-1 text-lg text-gray-700">
               {program.raffle_description}
             </p>
@@ -95,9 +89,7 @@ export default function InvitePage({
 
         {/* Referral Link */}
         <div className="rounded-2xl bg-[#fecb0d] p-6">
-          <h2 className="smoothing-black mb-3 text-2xl font-bold">
-            Your Invite Link
-          </h2>
+          <h2 className="smoothing-black mb-3 text-2xl font-bold">Your Invite Link</h2>
           <div className="flex items-center gap-3">
             <input
               type="text"
@@ -118,23 +110,17 @@ export default function InvitePage({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="rounded-2xl border-2 border-black bg-white p-6">
             <p className="smoothing-black text-lg">Total Referrals</p>
-            <p className="smoothing-black text-4xl font-bold">
-              {stats.total_referrals}
-            </p>
+            <p className="smoothing-black text-4xl font-bold">{stats.total_referrals}</p>
           </div>
           <div className="rounded-2xl border-2 border-black bg-white p-6">
             <p className="smoothing-black text-lg">Verified</p>
-            <p className="smoothing-black text-4xl font-bold">
-              {stats.verified_referrals}
-            </p>
+            <p className="smoothing-black text-4xl font-bold">{stats.verified_referrals}</p>
           </div>
           <div className="rounded-2xl border-2 border-black bg-white p-6">
             <div className="flex items-center gap-2">
               <p className="smoothing-black text-lg">Raffle Entries</p>
             </div>
-            <p className="smoothing-black text-4xl font-bold">
-              {stats.total_raffle_entries}
-            </p>
+            <p className="smoothing-black text-4xl font-bold">{stats.total_raffle_entries}</p>
           </div>
         </div>
 
@@ -156,44 +142,28 @@ export default function InvitePage({
               <tbody>
                 {leaderboard.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={4}
-                      className="px-4 py-6 text-center text-gray-500"
-                    >
+                    <td colSpan={4} className="px-4 py-6 text-center text-gray-500">
                       No referrals yet. Be the first!
                     </td>
                   </tr>
                 ) : (
                   leaderboard.map((entry, index) => (
-                    <tr
-                      key={entry.id}
-                      className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
-                    >
+                    <tr key={entry.id} className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}>
                       <td className="px-4 py-3 font-bold">{index + 1}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           {entry.avatar ? (
-                            <img
-                              src={entry.avatar}
-                              alt=""
-                              className="h-8 w-8 rounded-full"
-                            />
+                            <img src={entry.avatar} alt="" className="h-8 w-8 rounded-full" />
                           ) : (
                             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-sm font-bold">
                               {entry.username?.charAt(0) || "?"}
                             </div>
                           )}
-                          <span className="font-bold">
-                            {entry.username || "Anonymous"}
-                          </span>
+                          <span className="font-bold">{entry.username || "Anonymous"}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right">
-                        {entry.referral_count}
-                      </td>
-                      <td className="px-4 py-3 text-right font-bold">
-                        {entry.verified_count}
-                      </td>
+                      <td className="px-4 py-3 text-right">{entry.referral_count}</td>
+                      <td className="px-4 py-3 text-right font-bold">{entry.verified_count}</td>
                     </tr>
                   ))
                 )}
@@ -231,12 +201,9 @@ export default function InvitePage({
                       </div>
                     )}
                     <div>
-                      <p className="font-bold">
-                        {referral.referred_user.username || "Anonymous"}
-                      </p>
+                      <p className="font-bold">{referral.referred_user.username || "Anonymous"}</p>
                       <p className="text-sm text-gray-500">
-                        Joined{" "}
-                        {new Date(referral.created_at).toLocaleDateString()}
+                        Joined {new Date(referral.created_at).toLocaleDateString()}
                       </p>
                     </div>
                   </div>
@@ -252,9 +219,7 @@ export default function InvitePage({
                     )}
                     {referral.raffle_entries > 0 && (
                       <div className="flex items-center gap-1">
-                        <span className="font-bold">
-                          +{referral.raffle_entries}
-                        </span>
+                        <span className="font-bold">+{referral.raffle_entries}</span>
                       </div>
                     )}
                   </div>

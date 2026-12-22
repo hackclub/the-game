@@ -40,9 +40,7 @@ export default function ConfirmPurchaseModal({
       className="m-auto w-full max-w-md rounded-2xl border-2 border-black bg-white p-0 backdrop:bg-black/50"
     >
       <div className="bg-black px-6 py-3">
-        <h2 className="smoothing-white text-xl font-bold text-white">
-          Confirm Purchase
-        </h2>
+        <h2 className="smoothing-white text-xl font-bold text-white">Confirm Purchase</h2>
       </div>
       <div className="px-6 py-5">
         <p className="smoothing-black flex flex-wrap items-center gap-1.5 text-xl tracking-[-0.02em]">
@@ -56,8 +54,8 @@ export default function ConfirmPurchaseModal({
         </p>
         {willGoIntoDebt && (
           <p className="mt-3 rounded border border-red-400 bg-red-50 px-3 py-2 text-sm font-bold text-red-700">
-            ⚠ This purchase will put you into negative tickets! You'll need to
-            complete hours after the event to pay it off.
+            ⚠ This purchase will put you into negative tickets! You'll need to complete hours after
+            the event to pay it off.
           </p>
         )}
         <div className="my-6 flex flex-col">

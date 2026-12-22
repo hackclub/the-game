@@ -1,13 +1,7 @@
 import Layout from "@/layouts/layout";
 import { Link, router } from "@inertiajs/react";
 import AnnouncementForm from "@/components/admin/announcements/AnnouncementForm";
-import { Announcement } from "@/interfaces/announcement";
-
-interface DBannouncement {
-  id: number;
-  title: string;
-  content: string;
-}
+import type { DbAnnouncement } from "@/interfaces/announcement";
 
 interface SlackAnnouncement {
   author_name: string;
@@ -22,7 +16,7 @@ export default function Announcements({
   announcements,
   slack_announcements,
 }: {
-  announcements: DBannouncement[];
+  announcements: DbAnnouncement[];
   slack_announcements: SlackAnnouncement[];
 }) {
   function blockSlack(slackTs: string) {
@@ -69,8 +63,8 @@ export default function Announcements({
         <>
           <h2 className="mt-10 mb-1 text-2xl font-bold">Slack Announcements</h2>
           <p className="mb-3 text-sm text-gray-500">
-            These are pulled from the Slack bulletin channel. Hiding one removes
-            it from the homepage.
+            These are pulled from the Slack bulletin channel. Hiding one removes it from the
+            homepage.
           </p>
           <div className="flex flex-col gap-3">
             {slack_announcements.map((sa, i) => (

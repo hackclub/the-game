@@ -38,8 +38,8 @@ export default function Goals({ goals, items }: Props) {
           <h1 className="text-2xl font-bold">Homepage Goals</h1>
         </div>
         <p className="mb-6 pl-12 text-sm text-gray-500">
-          Goals appear on every user's homepage as a progress bar tracking their
-          ticket balance toward a shop item.
+          Goals appear on every user's homepage as a progress bar tracking their ticket balance
+          toward a shop item.
         </p>
 
         {/* Add goal */}
@@ -89,12 +89,8 @@ export default function Goals({ goals, items }: Props) {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-gray-800">
-                    {goal.item.name}
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Target: {goal.item.price} tickets
-                  </p>
+                  <p className="truncate font-semibold text-gray-800">{goal.item.name}</p>
+                  <p className="text-sm text-gray-500">Target: {goal.item.price} tickets</p>
                 </div>
                 <button
                   onClick={() => removeGoal(goal.id)}

@@ -25,8 +25,8 @@ function QualifyBar({
       </p>
       {boughtInvite ? (
         <p className="smoothing-black text-center text-2xl tracking-[-0.04em]">
-          You've already bought your invite to the game - keep hacking to buy
-          travel stipends and other cool stuff!
+          You've already bought your invite to the game - keep hacking to buy travel stipends and
+          other cool stuff!
         </p>
       ) : (
         <p className="smoothing-black text-center text-2xl tracking-[-0.04em]">
@@ -37,8 +37,7 @@ function QualifyBar({
           {inProgressTime > 0 && (
             <>
               <br />
-              You haven't shipped{" "}
-              <span className="font-bold">
+              You haven't shipped <span className="font-bold">
                 {formatTime(inProgressTime)}
               </span>{" "}
               yet.
@@ -47,9 +46,7 @@ function QualifyBar({
           {reviewTime > 0 && (
             <>
               <br />
-              You have{" "}
-              <span className="font-bold">{formatTime(reviewTime)}</span> under
-              review.
+              You have <span className="font-bold">{formatTime(reviewTime)}</span> under review.
             </>
           )}
         </p>
@@ -68,9 +65,7 @@ function QualifyBar({
       </div>
 
       <div className="mt-1 flex items-start justify-between px-1">
-        <span className="smoothing-black pl-12 text-2xl font-bold tracking-tight">
-          Begin
-        </span>
+        <span className="smoothing-black pl-12 text-2xl font-bold tracking-tight">Begin</span>
         <div className="hidden px-10 lg:block">{stats}</div>
         <span className="smoothing-black min-w-max pr-12 text-2xl font-bold tracking-tight">
           Eligible to Qualify
@@ -124,8 +119,7 @@ function GoalBar({ goal, tickets }: { goal: Goal; tickets: number }) {
       <p className="smoothing-black -mt-2 text-center text-xl tracking-[-0.03em]">
         {complete ? (
           <>
-            You can grab the <span className="font-bold">{goal.item.name}</span>
-            !
+            You can grab the <span className="font-bold">{goal.item.name}</span>!
           </>
         ) : (
           <>

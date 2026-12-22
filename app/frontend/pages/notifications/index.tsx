@@ -15,11 +15,9 @@ export default function Notifications({
 
       <div className="my-5 flex flex-col gap-4">
         {notifications.map((notification) => (
-          <NotificationCard notification={notification} />
+          <NotificationCard key={notification.id} notification={notification} />
         ))}
-        {notifications.length === 0 && (
-          <p className="text-lg">No notifications yet.</p>
-        )}
+        {notifications.length === 0 && <p className="text-lg">No notifications yet.</p>}
       </div>
     </Layout>
   );

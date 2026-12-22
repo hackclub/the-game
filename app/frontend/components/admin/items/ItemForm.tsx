@@ -144,13 +144,9 @@ export default function ItemForm({
     <form onSubmit={handleSubmit} className={className}>
       {/* Basic Info */}
       <div className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <p className="text-xs font-bold tracking-wider text-gray-400 uppercase">
-          Basic Info
-        </p>
+        <p className="text-xs font-bold tracking-wider text-gray-400 uppercase">Basic Info</p>
         <div>
-          <label className="mb-1 block text-sm font-semibold text-gray-700">
-            Name
-          </label>
+          <label className="mb-1 block text-sm font-semibold text-gray-700">Name</label>
           <input
             className={INPUT}
             type="text"
@@ -159,9 +155,7 @@ export default function ItemForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-semibold text-gray-700">
-            Description
-          </label>
+          <label className="mb-1 block text-sm font-semibold text-gray-700">Description</label>
           <textarea
             className={INPUT + " min-h-[80px] resize-y"}
             value={data.description}
@@ -172,9 +166,7 @@ export default function ItemForm({
 
       {/* Pricing & Stock */}
       <div className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <p className="text-xs font-bold tracking-wider text-gray-400 uppercase">
-          Pricing & Stock
-        </p>
+        <p className="text-xs font-bold tracking-wider text-gray-400 uppercase">Pricing & Stock</p>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="mb-1 block text-sm font-semibold text-gray-700">
@@ -203,9 +195,7 @@ export default function ItemForm({
             </p>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
-              Stock
-            </label>
+            <label className="mb-1 block text-sm font-semibold text-gray-700">Stock</label>
             {data.stock === null ? (
               <div className={INPUT + " text-gray-400 italic"}>Unlimited</div>
             ) : (
@@ -220,9 +210,7 @@ export default function ItemForm({
               <input
                 type="checkbox"
                 checked={data.stock === null}
-                onChange={(e) =>
-                  setData("stock", e.target.checked ? null : "0")
-                }
+                onChange={(e) => setData("stock", e.target.checked ? null : "0")}
                 className="h-3.5 w-3.5 rounded accent-blue-600"
               />
               Unlimited
@@ -233,9 +221,7 @@ export default function ItemForm({
 
       {/* Flags */}
       <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <p className="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase">
-          Flags
-        </p>
+        <p className="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase">Flags</p>
         <div className="grid grid-cols-2 gap-2">
           {FLAGS.map(({ key, label }) => (
             <label
@@ -256,9 +242,7 @@ export default function ItemForm({
 
       {/* Category */}
       <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <p className="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase">
-          Category
-        </p>
+        <p className="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase">Category</p>
         <CategoryCombobox
           value={data.category}
           categories={categories}
@@ -270,9 +254,7 @@ export default function ItemForm({
               <button
                 key={c}
                 type="button"
-                onClick={() =>
-                  setData("category", data.category === c ? null : c)
-                }
+                onClick={() => setData("category", data.category === c ? null : c)}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                   data.category === c
                     ? "bg-blue-600 text-white"
@@ -288,9 +270,7 @@ export default function ItemForm({
 
       {/* Image */}
       <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <p className="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase">
-          Image
-        </p>
+        <p className="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase">Image</p>
         {data.image === 0 && item?.image && (
           <div className="relative mb-3 h-52 w-fit">
             <img

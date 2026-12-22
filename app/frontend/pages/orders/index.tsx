@@ -31,7 +31,7 @@ export default function ViewOrders({ orders }: Props) {
           </p>
         )}
         {orders.map((order) => (
-          <OrderCard order={order} />
+          <OrderCard key={order.id} order={order} />
         ))}
       </div>
     </Layout>

@@ -9,13 +9,10 @@ export default function Announcements({ tags }: { tags: ProjectTag[] }) {
       <h1 className="mb-6 text-3xl font-bold">Project Tags</h1>
       <div className="flex flex-col gap-5">
         {tags.map((tag) => (
-          <div className="rounded-md border border-black bg-white p-4">
+          <div key={tag.id} className="rounded-md border border-black bg-white p-4">
             <p className="font-bold">{tag.name}</p>
             <p>
-              <a
-                className="text-blue-500 underline"
-                href={`/admin/tags/${tag.id}/edit`}
-              >
+              <a className="text-blue-500 underline" href={`/admin/tags/${tag.id}/edit`}>
                 Edit
               </a>{" "}
               |{" "}

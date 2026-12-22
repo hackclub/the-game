@@ -1,17 +1,15 @@
-require "sidekiq/web"
-require "sidekiq/cron/web"
-
 Rails.application.routes.draw do
   # Redirect to localhost from 127.0.0.1 to use same IP address with Vite server
-  constraints(host: "127.0.0.1") do
-    get "(*path)", to: redirect { |params, req| "#{req.protocol}localhost:#{req.port}/#{params[:path]}" }
+  if Rails.env.development?
+    constraints(host: "127.0.0.1") do
+      get "(*path)", to: redirect { |params, req| "#{req.protocol}localhost:#{req.port}/#{params[:path]}" }
+    end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?
 
   constraints AdminConstraint.new do
-    mount Sidekiq::Web => "/sidekiq"
     mount Blazer::Engine, at: "blazer"
   end
 
@@ -71,7 +69,6 @@ Rails.application.routes.draw do
   get "/docs", to: "docs#index"
   get "/docs/:slug", to: "docs#show", as: :doc
 
-  resources :settings
   resources :notifications, only: [ :index ]
 
   get "/invite", to: "invite#index"

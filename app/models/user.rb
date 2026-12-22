@@ -250,6 +250,8 @@ class User < ApplicationRecord
   end
 
   def sync_pyramid_record
+    return unless User::Pyramid.airtable_available?
+
     data = { email:, referral_code:, projects_count: projects.count, idv_status: verification_status, hours: (total_reported_seconds / 3600.00) }
 
     if pyramid_record.nil?

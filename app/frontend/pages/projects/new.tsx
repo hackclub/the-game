@@ -16,11 +16,7 @@ export default function NewProject({ hackatime_projects, tags }: Props) {
     <Layout>
       <PageHeading eyebrow="Projects" title="Create new project" />
       <div className="mt-8">
-        <ProjectForm
-          hackatime_projects={hackatime_projects}
-          tags={tags}
-          tutorial={true}
-        />
+        <ProjectForm hackatime_projects={hackatime_projects} tags={tags} tutorial={true} />
       </div>
     </Layout>
   );

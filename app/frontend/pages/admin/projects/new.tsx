@@ -15,14 +15,12 @@ interface Props {
   errors?: string[];
 }
 
-export default function NewProject({ tags, errors }: Props) {
+export default function NewProject({ errors }: Props) {
   const [userQuery, setUserQuery] = useState("");
   const [userResults, setUserResults] = useState<UserResult[]>([]);
   const [selectedUser, setSelectedUser] = useState<UserResult | null>(null);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [hackatimeProjects, setHackatimeProjects] = useState<
-    HackatimeProject[]
-  >([]);
+  const [hackatimeProjects, setHackatimeProjects] = useState<HackatimeProject[]>([]);
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { data, setData, post, processing, progress } = useForm({
@@ -48,9 +46,7 @@ export default function NewProject({ tags, errors }: Props) {
     if (searchTimeout.current) clearTimeout(searchTimeout.current);
 
     searchTimeout.current = setTimeout(async () => {
-      const res = await fetch(
-        `/admin/users/search?q=${encodeURIComponent(userQuery)}`,
-      );
+      const res = await fetch(`/admin/users/search?q=${encodeURIComponent(userQuery)}`);
       const json = await res.json();
       setUserResults(json);
       setShowDropdown(true);
@@ -102,8 +98,7 @@ export default function NewProject({ tags, errors }: Props) {
           </a>
           <h1 className="mt-2 text-3xl font-bold">Create Project as User</h1>
           <p className="mt-1 text-gray-500">
-            Import a project from another YSWS program or create one on behalf
-            of a user.
+            Import a project from another YSWS program or create one on behalf of a user.
           </p>
         </div>
 
@@ -146,15 +141,9 @@ export default function NewProject({ tags, errors }: Props) {
                       className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left hover:bg-gray-100"
                       onMouseDown={() => selectUser(user)}
                     >
-                      <img
-                        src={user.avatar}
-                        alt={user.username}
-                        className="h-6 w-6 rounded-full"
-                      />
+                      <img src={user.avatar} alt={user.username} className="h-6 w-6 rounded-full" />
                       <span>{user.username}</span>
-                      <span className="ml-auto text-xs text-gray-400">
-                        #{user.id}
-                      </span>
+                      <span className="ml-auto text-xs text-gray-400">#{user.id}</span>
                     </button>
                   ))}
                 </div>
@@ -181,9 +170,7 @@ export default function NewProject({ tags, errors }: Props) {
                       key={hp.id}
                       type="button"
                       className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
-                        isSelected(hp)
-                          ? "bg-black font-bold text-white"
-                          : "hover:bg-gray-100"
+                        isSelected(hp) ? "bg-black font-bold text-white" : "hover:bg-gray-100"
                       }`}
                       onClick={() => toggleHackatimeProject(hp)}
                     >
@@ -281,9 +268,7 @@ export default function NewProject({ tags, errors }: Props) {
               className="mt-1 cursor-pointer rounded-md border border-gray-300 p-2"
               type="file"
               accept="image/jpeg,image/png,image/gif,image/tiff,image/webp,image/heic"
-              onChange={(e) =>
-                setData("screenshot", e.target.files?.[0] ?? null)
-              }
+              onChange={(e) => setData("screenshot", e.target.files?.[0] ?? null)}
             />
             {progress && (
               <progress value={progress.percentage} max="100">

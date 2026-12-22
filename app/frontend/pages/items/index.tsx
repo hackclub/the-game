@@ -67,9 +67,7 @@ export default function Shop({
           <ItemComponent
             key={item.id}
             item={item}
-            alreadyPurchased={
-              item.one_per_user && purchased_item_ids.includes(item.id)
-            }
+            alreadyPurchased={item.one_per_user && purchased_item_ids.includes(item.id)}
             goalId={goal_by_item[item.id]}
             className={item.super_featured ? "col-span-full" : undefined}
           />
@@ -103,9 +101,7 @@ export default function Shop({
         {shopClosed ? (
           <div className="rounded-xl border border-gray-300 bg-gray-100 p-6 text-gray-800">
             <span className="text-xl font-bold">The shop is now closed.</span>
-            <p className="mt-1 text-lg">
-              Thank you so much for participating in HCTG!
-            </p>
+            <p className="mt-1 text-lg">Thank you so much for participating in HCTG!</p>
           </div>
         ) : (
           <>
@@ -129,9 +125,7 @@ export default function Shop({
 
             {!shopLocked && purchasesLocked && (
               <div className="rounded-xl border border-gray-300 bg-gray-100 p-6 text-gray-800">
-                <span className="text-xl font-bold">
-                  Shop purchases are restricted:
-                </span>
+                <span className="text-xl font-bold">Shop purchases are restricted:</span>
                 <p className="mt-1 text-lg">
                   Only debt-role accounts can currently buy from the shop.
                 </p>
@@ -149,9 +143,7 @@ export default function Shop({
               type="button"
               onClick={() => setSelected(null)}
               className={`smoothing-black cursor-pointer rounded-full border-2 border-black px-5 py-1.5 text-lg font-bold tracking-tight transition-colors ${
-                selected === null
-                  ? "bg-black text-white"
-                  : "bg-white text-black hover:bg-[#fecb0d]"
+                selected === null ? "bg-black text-white" : "bg-white text-black hover:bg-[#fecb0d]"
               }`}
             >
               All
@@ -168,9 +160,7 @@ export default function Shop({
                 }`}
               >
                 {categoryLabel(cat)}
-                <span className="ml-2 opacity-50">
-                  {groups.get(cat)!.length}
-                </span>
+                <span className="ml-2 opacity-50">{groups.get(cat)!.length}</span>
               </button>
             ))}
           </div>

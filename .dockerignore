@@ -36,12 +36,9 @@
 !/app/assets/builds/.keep
 /public/assets
 
-# Ignore CI service files.
+# Ignore CI service files and tests.
 /.github
-
-# Ignore Kamal files.
-/config/deploy*.yml
-/.kamal
+/test
 
 # Ignore development files
 /.devcontainer

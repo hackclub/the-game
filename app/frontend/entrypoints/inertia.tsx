@@ -21,7 +21,6 @@ void createInertiaApp({
       eager: true,
     });
     const page = pages[`../pages/${name}.tsx`];
-    console.log(page);
     if (!page) {
       console.error(`Missing Inertia page component: '${name}.tsx'`);
     }
@@ -36,6 +35,8 @@ void createInertiaApp({
   },
 
   setup({ el, App, props }) {
+    if (!el) return;
+
     posthog.init(import.meta.env.VITE_PUBLIC_POSTHOG_TOKEN, {
       api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
       defaults: "2026-01-30",
@@ -53,11 +54,6 @@ void createInertiaApp({
   defaults: {
     form: {
       forceIndicesArrayFormatInFormData: true,
-    },
-    future: {
-      useDataInertiaHeadAttribute: true,
-      useDialogForErrorModal: true,
-      preserveEqualProps: true,
     },
   },
 }).catch((error) => {

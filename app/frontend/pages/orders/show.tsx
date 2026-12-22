@@ -40,30 +40,16 @@ function relativeDate(dateStr: string): string {
   return "just now";
 }
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-3">
       <h2 className="text-2xl font-bold">{title}</h2>
-      <div className="rounded-2xl border-2 border-black bg-white p-5 shadow-sm">
-        {children}
-      </div>
+      <div className="rounded-2xl border-2 border-black bg-white p-5 shadow-sm">{children}</div>
     </div>
   );
 }
 
-function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
       <h3 className="text-lg font-bold">{label}</h3>
@@ -81,10 +67,7 @@ export default function ShowOrder({ order, order_user, item }: Props) {
 
   return (
     <Layout>
-      <PageHeading
-        eyebrow="Orders"
-        title={`Order #${order.id}: ${item.name}`}
-      />
+      <PageHeading eyebrow="Orders" title={`Order #${order.id}: ${item.name}`} />
 
       <div className="mt-6 flex flex-col gap-6 px-4 pb-10 md:px-16">
         <Section title="Order details">
@@ -124,8 +107,8 @@ export default function ShowOrder({ order, order_user, item }: Props) {
                 </p>
                 {order.quantity > 1 && (
                   <p className="text-sm text-gray-500">
-                    {item.price} tickets × {order.quantity} units ={" "}
-                    {order.amount_paid} tickets total
+                    {item.price} tickets × {order.quantity} units = {order.amount_paid} tickets
+                    total
                   </p>
                 )}
               </Field>
@@ -154,9 +137,7 @@ export default function ShowOrder({ order, order_user, item }: Props) {
 
               <Field label="Full name">
                 <p>
-                  {[order_user.first_name, order_user.last_name]
-                    .filter(Boolean)
-                    .join(" ") || "—"}
+                  {[order_user.first_name, order_user.last_name].filter(Boolean).join(" ") || "—"}
                 </p>
               </Field>
 
@@ -203,16 +184,13 @@ export default function ShowOrder({ order, order_user, item }: Props) {
                   </p>
                 )}
                 {order.hold_at && (
-                  <p className="text-sm text-gray-500">
-                    Held {relativeDate(order.hold_at)}
-                  </p>
+                  <p className="text-sm text-gray-500">Held {relativeDate(order.hold_at)}</p>
                 )}
               </Field>
 
               {order_user.balance < 0 && (
                 <p className="rounded-md border-2 border-red-400 bg-red-100 p-3 font-bold text-red-800">
-                  ⚠ This user has a negative ticket balance (
-                  {order_user.balance}
+                  ⚠ This user has a negative ticket balance ({order_user.balance}
                   ). Do not fulfill until their balance is sorted out.
                 </p>
               )}
@@ -297,9 +275,7 @@ export default function ShowOrder({ order, order_user, item }: Props) {
               {order.aasm_state !== "fulfilled" && (
                 <button
                   className="cursor-pointer rounded-xl border-2 border-black bg-green-500 px-4 py-3 font-bold text-white transition-colors hover:bg-green-600"
-                  onClick={() =>
-                    router.patch(`/shop/orders/${order.id}/fulfill`)
-                  }
+                  onClick={() => router.patch(`/shop/orders/${order.id}/fulfill`)}
                 >
                   Mark as fulfilled
                 </button>
@@ -315,8 +291,7 @@ export default function ShowOrder({ order, order_user, item }: Props) {
               <button
                 className="cursor-pointer rounded-xl border-2 border-black bg-red-500 px-4 py-3 font-bold text-white transition-colors hover:bg-red-600"
                 onClick={() => {
-                  if (confirm("Refund this order?"))
-                    router.delete(`/shop/orders/${order.id}`);
+                  if (confirm("Refund this order?")) router.delete(`/shop/orders/${order.id}`);
                 }}
               >
                 Refund order
@@ -324,8 +299,7 @@ export default function ShowOrder({ order, order_user, item }: Props) {
             </div>
           ) : (
             <p className="text-center text-sm text-gray-500">
-              Order is {STATUS_LABELS[state]?.toLowerCase() ?? state} — no
-              actions available.
+              Order is {STATUS_LABELS[state]?.toLowerCase() ?? state} — no actions available.
             </p>
           )}
         </Section>

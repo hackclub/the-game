@@ -15,11 +15,7 @@ interface ExportState {
 const POLL_MS = 1500;
 
 function csrfToken() {
-  return (
-    document
-      .querySelector('meta[name="csrf-token"]')
-      ?.getAttribute("content") ?? ""
-  );
+  return document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") ?? "";
 }
 
 function formatTime(iso: string | null) {
@@ -79,9 +75,7 @@ export default function UnshippedHackatimeExportCard() {
     <div className="flex flex-col gap-2 rounded-md border border-gray-200 bg-white px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col">
-          <span className="text-sm font-semibold text-gray-900">
-            Unshipped Hackatime CSV
-          </span>
+          <span className="text-sm font-semibold text-gray-900">Unshipped Hackatime CSV</span>
           <span className="text-xs text-gray-500">
             Users with 30+ min of unshipped Hackatime time, one project each
           </span>
@@ -93,9 +87,7 @@ export default function UnshippedHackatimeExportCard() {
             disabled={starting}
             className="shrink-0 cursor-pointer rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {status === "completed" || status === "failed"
-              ? "Regenerate"
-              : "Generate CSV"}
+            {status === "completed" || status === "failed" ? "Regenerate" : "Generate CSV"}
           </button>
         )}
       </div>
@@ -122,9 +114,7 @@ export default function UnshippedHackatimeExportCard() {
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs text-gray-500">
             {state?.rows_count ?? 0} users
-            {state?.finished_at
-              ? ` · generated ${formatTime(state.finished_at)}`
-              : ""}
+            {state?.finished_at ? ` · generated ${formatTime(state.finished_at)}` : ""}
           </span>
           {state?.has_file && (
             <a

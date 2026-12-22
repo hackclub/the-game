@@ -31,18 +31,15 @@ export default function RsvpPage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const nyTime = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "America/New_York" }),
-  );
-  const nyMonth = nyTime.getMonth();
-  const nyDay = nyTime.getDate();
-  const showEventBanner = nyMonth === 4 && nyDay >= 22 && nyDay <= 24;
+  const [showEventBanner] = useState(() => {
+    const nyTime = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+    const nyMonth = nyTime.getMonth();
+    const nyDay = nyTime.getDate();
+    return nyMonth === 4 && nyDay >= 22 && nyDay <= 24;
+  });
 
   return (
-    <div
-      id="hero"
-      className="relative flex w-full flex-col items-start bg-[#E3EBEE]"
-    >
+    <div id="hero" className="relative flex w-full flex-col items-start bg-[#E3EBEE]">
       {showEventBanner && (
         <a
           href="https://platform.game.hackclub.com"
@@ -50,9 +47,7 @@ export default function RsvpPage() {
         >
           <span className="text-xl font-bold text-black drop-shadow-sm md:text-base">
             Hack Club: The Game starts now!{" "}
-            <span className="underline">
-              Click here to go to the IRL platform.
-            </span>
+            <span className="underline">Click here to go to the IRL platform.</span>
           </span>
         </a>
       )}
@@ -102,14 +97,12 @@ export default function RsvpPage() {
       `}</style>
       <div className="animated-grid" aria-hidden="true" />
       <Head title="Hack Club: The Game" />
-      <DynamicBackgroundLines
-        stepCircleRefs={[step1CircleRef, step2CircleRef, step3CircleRef]}
-      />
+      <DynamicBackgroundLines stepCircleRefs={[step1CircleRef, step2CircleRef, step3CircleRef]} />
 
       <div className="fixed top-5 right-5 flex flex-col gap-3">
         {Object.entries(flash ?? {}).map(([key, message]) => (
           <div
-            x-key={key}
+            key={key}
             className={`${key === "alert" ? "bg-red-500" : "bg-green-700"} m-4 rounded-md border-2 border-${key === "alert" ? "red-700" : "green-900"} p-4`}
           >
             <p className="text-lg text-white">{message as string}</p>
@@ -146,8 +139,7 @@ export default function RsvpPage() {
               </div>
               <div className="smoothing-black space-y-1 text-lg leading-tight tracking-[-0.04em] lg:text-2xl lg:leading-none xl:text-3xl">
                 <p>
-                  Build projects, then compete in a scavenger hunt adventure
-                  game across Manhattan
+                  Build projects, then compete in a scavenger hunt adventure game across Manhattan
                 </p>
               </div>
             </div>
@@ -243,35 +235,26 @@ export default function RsvpPage() {
         id="steps"
       >
         <div className="flex flex-col gap-10">
-          <Step
-            stepNumber="1"
-            title="Build projects"
-            circleRef={step1CircleRef}
-          >
+          <Step stepNumber="1" title="Build projects" circleRef={step1CircleRef}>
             <span className="font-normal">
               {" "}
               Work on any programming project you like for{" "}
-              <span className="font-bold"> 40 hours</span>, and get tickets for
-              every project you ship!{" "}
+              <span className="font-bold"> 40 hours</span>, and get tickets for every project you
+              ship!{" "}
             </span>{" "}
             That's only <span className="font-bold"> 5 hours for 8 weeks!</span>
           </Step>
           <Step stepNumber="2" title="Team up" circleRef={step2CircleRef}>
             <span className="font-normal">
-              After you qualify, you'll get assigned to a house! Create your
-              teams, strategize, and get ready for the game!
+              After you qualify, you'll get assigned to a house! Create your teams, strategize, and
+              get ready for the game!
             </span>
           </Step>
 
-          <Step
-            stepNumber="3"
-            title="Play together in May"
-            circleRef={step3CircleRef}
-          >
+          <Step stepNumber="3" title="Play together in May" circleRef={step3CircleRef}>
             <span className="font-normal">
-              You'll embark on an adventure to complete challenges and outplay
-              your competitors. The winners get special prizes and eternal
-              honor!
+              You'll embark on an adventure to complete challenges and outplay your competitors. The
+              winners get special prizes and eternal honor!
             </span>
           </Step>
         </div>
@@ -288,8 +271,8 @@ export default function RsvpPage() {
               Projects
             </p>
             <p className="mt-4 text-lg whitespace-nowrap text-white/60 lg:text-xl">
-              There's lots of really cool projects being shipped to Hack Club:
-              The Game every day! Take a look!
+              There's lots of really cool projects being shipped to Hack Club: The Game every day!
+              Take a look!
             </p>
           </div>
 
@@ -322,13 +305,11 @@ export default function RsvpPage() {
           `}</style>
           <div className="marquee-tilt">
             <div className="marquee-track gap-12">
-              {[...props.featured_projects, ...props.featured_projects].map(
-                (project, i) => (
-                  <div key={i} className="w-80 shrink-0 lg:w-96">
-                    <ProjectCard project={project} newTab variant="homepage" />
-                  </div>
-                ),
-              )}
+              {[...props.featured_projects, ...props.featured_projects].map((project, i) => (
+                <div key={i} className="w-80 shrink-0 lg:w-96">
+                  <ProjectCard project={project} newTab variant="homepage" />
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -355,8 +336,8 @@ export default function RsvpPage() {
           question="When is the event?"
           answer={
             <>
-              Hack Club: The Game will take place from May 22nd to May 24th.
-              We'll have more details in the coming weeks - join{" "}
+              Hack Club: The Game will take place from May 22nd to May 24th. We'll have more details
+              in the coming weeks - join{" "}
               <a
                 className="font-bold text-blue-500 underline"
                 href="https://hackclub.enterprise.slack.com/archives/C0A7HQZFFNX"
@@ -386,8 +367,8 @@ export default function RsvpPage() {
           question="When can I start building projects?"
           answer={
             <>
-              Now! We'll have our full platform ready in the coming weeks, but
-              you're can start as long as you track your time using{" "}
+              Now! We'll have our full platform ready in the coming weeks, but you're can start as
+              long as you track your time using{" "}
               <a
                 className="font-bold text-blue-500 underline"
                 href="https://hackatime.hackclub.com/"
@@ -403,8 +384,7 @@ export default function RsvpPage() {
               >
                 Lapse
               </a>{" "}
-              (hardware/art). Art can only account for up to 10% of your total
-              time.
+              (hardware/art). Art can only account for up to 10% of your total time.
             </>
           }
         />
@@ -413,8 +393,7 @@ export default function RsvpPage() {
           question="How will the game work?"
           answer={
             <>
-              Hack Club: The Game is a territory capture game played in
-              Manhattan, inspired by{" "}
+              Hack Club: The Game is a territory capture game played in Manhattan, inspired by{" "}
               <a
                 href="https://www.youtube.com/@jetlagthegame"
                 className="font-bold text-blue-500 underline"
@@ -422,8 +401,7 @@ export default function RsvpPage() {
               >
                 Jet Lag: The Game
               </a>
-              . More details will be shared gradually, and some will be kept a
-              surprise :D
+              . More details will be shared gradually, and some will be kept a surprise :D
             </>
           }
         />
@@ -432,10 +410,9 @@ export default function RsvpPage() {
           question="My parents are worried!"
           answer={
             <>
-              We'll have round-the-clock supervison to ensure the safety of all
-              participants, as well as a first-aid plan. Students will not be
-              allowed to freely roam the city outside of game hours, which will
-              end before evening. For more information, see our{" "}
+              We'll have round-the-clock supervison to ensure the safety of all participants, as
+              well as a first-aid plan. Students will not be allowed to freely roam the city outside
+              of game hours, which will end before evening. For more information, see our{" "}
               <a
                 className="font-bold text-blue-500 underline"
                 href="https://hack.club/hctg-parents-guide"
@@ -452,8 +429,8 @@ export default function RsvpPage() {
           question="What is Hack Club's child protection policy?"
           answer={
             <>
-              Hack Club takes the safety and well-being of all participants
-              seriously. You can read our full{" "}
+              Hack Club takes the safety and well-being of all participants seriously. You can read
+              our full{" "}
               <a
                 className="font-bold text-blue-500 underline"
                 target="_blank"

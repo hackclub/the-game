@@ -16,10 +16,7 @@ export default function AdjustmentForm({ user_id }: { user_id: number }) {
   return (
     <div>
       <p className="text-xl font-bold">New adjustment</p>
-      <form
-        onSubmit={handleSubmit}
-        className="flex max-w-sm flex-col gap-2 text-lg"
-      >
+      <form onSubmit={handleSubmit} className="flex max-w-sm flex-col gap-2 text-lg">
         <div className="flex flex-col">
           <label>Amount</label>
           <input

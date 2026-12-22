@@ -6,9 +6,7 @@ export default function ParentsGuidePage() {
     <Layout>
       ,
       <PageHeading title="Parents Guide" subtitle="Coming soon." />
-      <div className="px-6 py-8 xl:px-24 xl:py-16">
-        {/* uhhh mor context here ig */}
-      </div>
+      <div className="px-6 py-8 xl:px-24 xl:py-16">{/* uhhh mor context here ig */}</div>
     </Layout>
   );
 }

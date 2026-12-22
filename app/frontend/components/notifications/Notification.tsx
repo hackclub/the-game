@@ -29,10 +29,7 @@ export default function Notification({
   }
 
   return (
-    <div
-      key={notification.id}
-      className="rounded-lg border-2 bg-white p-5 text-lg"
-    >
+    <div key={notification.id} className="rounded-lg border-2 bg-white p-5 text-lg">
       <p>
         <a className="font-semibold text-blue-500 underline" href={path}>
           {type}

@@ -22,9 +22,7 @@ function HeadingSegment({
       <div
         className={`relative flex h-full ${minWidth ? "min-w-xl" : ""} items-center px-10 md:px-16 ${backgroundClass}`}
       >
-        <span
-          className={`text-[48px] font-bold tracking-[-0.06em] text-nowrap ${textClass}`}
-        >
+        <span className={`text-[48px] font-bold tracking-[-0.06em] text-nowrap ${textClass}`}>
           {text}
         </span>
       </div>
@@ -37,11 +35,7 @@ function HeadingSegment({
   );
 }
 
-export default function PageHeading({
-  title,
-  subtitle,
-  eyebrow,
-}: PageHeadingProps) {
+export default function PageHeading({ title, subtitle, eyebrow }: PageHeadingProps) {
   return (
     <div className="relative -ml-6 -translate-x-2">
       <div className="relative flex h-[72px] w-full items-center">

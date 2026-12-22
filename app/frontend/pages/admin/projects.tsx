@@ -36,9 +36,7 @@ export default function Projects({
   const [newHighQuality, setNewHighQuality] = useState(high_quality || false);
   const [newTag, setNewTag] = useState(tag || "");
   const [perPage, setPerPage] = useState(per_page || 25);
-  const [goToPageInput, setGoToPageInput] = useState(
-    String(pagination.current_page),
-  );
+  const [goToPageInput, setGoToPageInput] = useState(String(pagination.current_page));
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastServerQuery = useRef(q || "");
@@ -127,13 +125,7 @@ export default function Projects({
       width: 60,
       cellRenderer: (field: any) => {
         if (!field.value) return null;
-        return (
-          <img
-            className="h-8 w-12 rounded object-cover"
-            src={field.value}
-            alt=""
-          />
-        );
+        return <img className="h-8 w-12 rounded object-cover" src={field.value} alt="" />;
       },
       sortable: false,
       filter: false,
@@ -144,10 +136,7 @@ export default function Projects({
       width: 80,
       cellRenderer: (field: any) => {
         return (
-          <a
-            className="text-blue-500 underline"
-            href={`/projects/${field.value}/manage`}
-          >
+          <a className="text-blue-500 underline" href={`/projects/${field.value}/manage`}>
             {field.value}
           </a>
         );
@@ -188,9 +177,7 @@ export default function Projects({
       headerName: "Tags",
       width: 130,
       valueFormatter: (field: any) =>
-        field.value
-          .map((v: number) => available_tags.find((t) => t.id == v)?.name)
-          .join(", "),
+        field.value.map((v: number) => available_tags.find((t) => t.id == v)?.name).join(", "),
     },
     {
       field: "created_at" as const,
@@ -261,10 +248,7 @@ export default function Projects({
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {pagination.prev_page && (
-          <button
-            className="cursor-pointer"
-            onClick={() => goToPage(pagination.prev_page)}
-          >
+          <button className="cursor-pointer" onClick={() => goToPage(pagination.prev_page)}>
             &larr; Prev
           </button>
         )}
@@ -274,17 +258,12 @@ export default function Projects({
         </span>
 
         {pagination.next_page && (
-          <button
-            className="cursor-pointer"
-            onClick={() => goToPage(pagination.next_page)}
-          >
+          <button className="cursor-pointer" onClick={() => goToPage(pagination.next_page)}>
             Next &rarr;
           </button>
         )}
 
-        <span className="ml-4 text-sm text-gray-600">
-          ({pagination.total_count} total)
-        </span>
+        <span className="ml-4 text-sm text-gray-600">({pagination.total_count} total)</span>
 
         <div className="ml-4 flex items-center gap-1">
           <label className="text-sm">Go to:</label>
