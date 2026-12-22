@@ -22,7 +22,9 @@ class StaticPagesController < ApplicationController
     boughtInvite = invite_item&.purchases&.where(user: current_user)&.exists? || false
     goals = Goal.ordered.includes(:item).map(&:display_hash)
     daysUntilEnd = [ (Date.new(2026, 7, 6) - Date.current).to_i, 0 ].max
-    goldenTicketProjects = Project.high_quality.order(created_at: :desc).limit(12).map { |p| p.display_hash.merge(username: p.user&.username) }
+    goldenTicketProjects = Rails.cache.fetch("golden_ticket_projects", expires_in: 12.hours) do
+      Project.high_quality.order(created_at: :desc).limit(12).map { |p| p.display_hash.merge("username" => p.user&.username) }
+    end
 
     render inertia: { totalProjectTime:, inProgressTime:, reviewTime:, projectCount: current_user.projects.count, announcements: announcements, boughtInvite:, goals:, daysUntilEnd:, goldenTicketProjects: }
   end
@@ -35,9 +37,11 @@ class StaticPagesController < ApplicationController
       referrer_name = referrer&.username
     end
 
-    featured_projects = Project.high_quality.order(created_at: :desc).limit(20)
+    featured_projects = Rails.cache.fetch("featured_projects", expires_in: 12.hours) do
+      Project.high_quality.order(created_at: :desc).limit(20).map { |p| p.display_hash.merge("username" => p.user&.username, "high_quality" => nil) }
+    end
 
-    render inertia: { signed_in: user_logged_in?, referrer_name: referrer_name, featured_projects: featured_projects.map { |p| p.display_hash.merge("username" => p.user&.username, "high_quality" => nil) } }
+    render inertia: { signed_in: user_logged_in?, referrer_name: referrer_name, featured_projects: }
   end
 
   def create_rsvp
