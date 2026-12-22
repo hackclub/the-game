@@ -22,9 +22,7 @@ class StaticPagesController < ApplicationController
     boughtInvite = invite_item&.purchases&.where(user: current_user)&.exists? || false
     goals = Goal.ordered.includes(:item).map(&:display_hash)
     daysUntilEnd = [ (Date.new(2026, 7, 6) - Date.current).to_i, 0 ].max
-    goldenTicketProjects = Rails.cache.fetch("golden_ticket_projects", expires_in: 12.hours) do
-      Project.high_quality.order(created_at: :desc).limit(12).map { |p| p.display_hash.merge("username" => p.user&.username) }
-    end
+    goldenTicketProjects = featured_project_cards(12)
 
     render inertia: { totalProjectTime:, inProgressTime:, reviewTime:, projectCount: current_user.projects.count, announcements: announcements, boughtInvite:, goals:, daysUntilEnd:, goldenTicketProjects: }
   end
@@ -37,9 +35,7 @@ class StaticPagesController < ApplicationController
       referrer_name = referrer&.username
     end
 
-    featured_projects = Rails.cache.fetch("featured_projects", expires_in: 12.hours) do
-      Project.high_quality.order(created_at: :desc).limit(20).map { |p| p.display_hash.merge("username" => p.user&.username, "high_quality" => nil) }
-    end
+    featured_projects = featured_project_cards(20, "high_quality" => nil)
 
     render inertia: { signed_in: user_logged_in?, referrer_name: referrer_name, featured_projects: }
   end
@@ -72,6 +68,13 @@ class StaticPagesController < ApplicationController
   end
 
   private
+
+  # time comes from the shipped totals so public cards never call hackatime
+  def featured_project_cards(limit, extra = {})
+    Project.high_quality.order(created_at: :desc).limit(limit)
+      .includes(:user, :hackatime_projects, :tags, :reviews, :pending_approvals, screenshot_attachment: :blob)
+      .map { |p| p.display_hash(notifications: false, raw_seconds: true).merge("username" => p.user&.username, **extra) }
+  end
 
   def find_referrer_by_code(code)
     return nil if code.blank?
