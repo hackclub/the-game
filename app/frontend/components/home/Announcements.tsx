@@ -55,29 +55,6 @@ export default function Announcements({ announcements }: { announcements: Announ
                   dangerouslySetInnerHTML={{ __html: announcement.content }}
                 />
               )}
-
-              {announcement.images && announcement.images.length > 0 && (
-                <div className="flex flex-wrap gap-3">
-                  {announcement.images.map((image, imageIndex) => (
-                    <img
-                      key={imageIndex}
-                      src={image.url}
-                      width={image.width ?? undefined}
-                      height={image.height ?? undefined}
-                      alt=""
-                      loading="lazy"
-                      style={{
-                        aspectRatio:
-                          image.width && image.height
-                            ? `${image.width} / ${image.height}`
-                            : undefined,
-                        maxWidth: image.width ? `min(${image.width}px, 28rem)` : "28rem",
-                      }}
-                      className="max-h-[28rem] w-full rounded-xl border-2 border-black object-contain"
-                    />
-                  ))}
-                </div>
-              )}
             </div>
           </a>
         ))}
