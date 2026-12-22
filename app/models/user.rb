@@ -86,8 +86,12 @@ class User < ApplicationRecord
 
   has_many :approved_reviews, -> { where(review_type: :approval) }, through: :projects, source: :reviews, class_name: "Project::Review"
 
+  attribute :birthday, :date
+
   encrypts :account_access_token
   encrypts :hackatime_access_token
+  encrypts :birthday
+  encrypts :phone_number
 
   # Simple referrer: a user may have one referrer (another User)
   belongs_to :referrer, class_name: "User", optional: true

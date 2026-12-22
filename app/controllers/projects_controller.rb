@@ -238,14 +238,17 @@ class ProjectsController < ApplicationController
     @project = Project.find(params[:id])
   end
 
+  GITHUB_HOSTS = %w[github.com www.github.com].freeze
+
   def is_github?(url)
-    uri = URI.parse(url)
-    uri.host&.include?("github.com")
+    GITHUB_HOSTS.include?(URI.parse(url).host&.downcase)
+  rescue URI::InvalidURIError
+    false
   end
 
   def github_repo_parts(url)
     uri = URI.parse(url)
-    return nil unless uri.host&.include?("github.com")
+    return nil unless GITHUB_HOSTS.include?(uri.host&.downcase)
 
     parts = uri.path.chomp("/").split("/").reject(&:blank?)
     return nil unless parts.length >= 2

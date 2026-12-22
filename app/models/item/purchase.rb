@@ -61,7 +61,7 @@ class Item
     def notify_fulfillment!
       return unless user.slack_id.present?
 
-      mailed = reference&.start_with?("https://mail.hackclub.com")
+      mailed = mail_tracking_url?(reference)
       if mailed
         SlackApiService.post_message(
           channel: user.slack_id,
@@ -102,6 +102,13 @@ class Item
     end
 
     private
+
+    def mail_tracking_url?(url)
+      uri = URI.parse(url.to_s)
+      uri.scheme == "https" && uri.host == "mail.hackclub.com"
+    rescue URI::InvalidURIError
+      false
+    end
 
     def set_amount_paid
       if amount_paid.nil?
